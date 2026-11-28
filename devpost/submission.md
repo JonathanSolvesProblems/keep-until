@@ -47,8 +47,6 @@ https://github.com/JonathanSolvesProblems/keep-until
 
 A volunteer at a food bank sort table picks up a donated carton of broth. The top says `2027 FE 14`. Is that a date? Is it past? Food Banks Canada publishes a chart of how long each kind of food stays good past its best-before date, but a volunteer with an item in each hand has no time to look a row up. A 2019 guest post on Food Banks Canada's blog, written about households, says what people tend to do with a date instead: "Many people incorrectly say food has 'expired' if it reaches its best before date, so they throw it out." A sort table makes that call on every donated item.
 
-[X: one sentence from the sort lead, with their name and role]
-
 ## What it does
 
 The volunteer holds the item up to a laptop webcam and does not touch anything.
