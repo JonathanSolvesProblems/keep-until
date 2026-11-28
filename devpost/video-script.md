@@ -8,38 +8,13 @@ in its sheet.
 ## Narration
 
 ```
-A donated carton of broth. The top says 2027 FE 14. Is that a date? Is it past?
-
-At a food bank sort table, a volunteer has seconds to decide, and good food gets binned because of the date on it.
-
-This is Keep Until. I hold the carton up. Gemini Nano, running on the laptop, sees there's no date on this side.
-
-(the app, aloud: "Turn it, so the date faces the camera.")
-
-Nothing has left the laptop. I turn it. Now the date faces the camera, so that one photo goes to Gemini in the cloud, which copies the stamp as it is printed. Food Banks Canada's chart decides.
-
-(the app, aloud: "Keep. Until February 2029.")
-
-Feta needs the fridge, so it goes to the sort lead.
-
-Nothing gets binned on one read. This can is good until 2029. The first read saw 2023, a discard. A second, independent read disagreed, so it goes to a person, not the bin.
-
-(the app, aloud: "Set aside for the lead.")
-
-When two reads do agree, it discards. On a hundred outside photos it discarded thirty-two items, and none of them was wrong.
-
-(the app, aloud: "Discard. Two reads agreed it is past its keep-until date.")
-
-The same read runs on Android.
-
-Every morning, a Firebase function checks recalls against what was kept.
-
-And each item lands as a row in the food bank's own sheet.
+A donated carton of broth. The top says 2027 FE 14. Is that a date? Is it past? At a food bank sort table a volunteer has a few seconds to decide, and good food gets thrown out because of the date on it. This is Keep Until. I hold the carton up to the laptop. Gemini Nano runs right on the laptop through Firebase AI Logic, sees there's no date on this side, and nothing leaves the laptop. I turn it. Now the date faces the camera, so just that one frame goes to Gemini in the cloud, which copies the stamp the way it's printed, and Food Banks Canada's chart makes the call. In this run the laptop checked a hundred and twenty-two frames and only sent nine to the cloud. Feta needs the fridge, so it goes to the sort lead. Nothing gets binned on one read. This can is good until 2029, but the first read saw 2023. A second read disagreed, so it goes to a person instead of the bin. When two reads do agree, it discards, and on a hundred outside photos none of its thirty-two discards was wrong. The same read runs on Android. Every morning a Firebase function checks what was kept against new food recalls. And every item lands as a row in the food bank's own sheet.
 ```
 
-About 170 words of narration, roughly 85 seconds with the app's three spoken lines. The lines in
-brackets are the app's own voice, already in the footage (recorded from the laptop's sound): leave a
-gap for each, do not narrate over them.
+About 210 words, read straight through in one take at a normal pace. The app's own spoken lines
+("Turn it, so the date faces the camera", "Keep. Until February 2029.", the fridge line, "Set aside
+for the lead", "Discard...") are already in the footage: the gaps for them are made in the edit, at
+the sentence breaks, so the narration is read without pauses.
 
 **The narration must match the footage.** "I hold the carton up" and "I turn it" are true only over
 the live take (shots 3L to 5L below: your hands, the real carton, the laptop's webcam). Every
