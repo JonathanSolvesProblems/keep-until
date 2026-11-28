@@ -46,7 +46,7 @@ describe("spokenAnswer: the answer said aloud says only what the screen shows", 
   });
   it("says why an item is set aside, in the lead's words", () => {
     const step = verdict({ decision: "SET_ASIDE", reason: "needs refrigeration" }, read({ category: "chilled_or_frozen" }));
-    expect(spokenAnswer(step)).toEqual({ key: "aside-fridge", words: "Set aside for the lead. Needs the fridge. The lead checks the cold chain." });
+    expect(spokenAnswer(step)).toEqual({ key: "aside-fridge", words: "Set aside for the lead. Needs the fridge. The sort lead checks it stayed cold." });
   });
   it("leaves a reason with no recording to the screen", () => {
     const step = verdict({ decision: "SET_ASIDE", reason: "brand is under a recall notice" });

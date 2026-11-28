@@ -103,7 +103,7 @@ const DAMAGE_WORDS: Record<string, string> = { dent: "dented", bulge: "bulging",
  */
 function asideReason(step: Extract<Step, { kind: "verdict" }>, fallback: string): string {
   const last = step.reads.length ? itemFacts(itemReads(step)) : undefined;
-  if (last?.category === "chilled_or_frozen") return "Needs the fridge. The lead checks the cold chain.";
+  if (last?.category === "chilled_or_frozen") return "Needs the fridge. The sort lead checks it stayed cold.";
   const damage = last ? DAMAGE_WORDS[last.damage] : undefined;
   if (damage) return `The package is ${damage}. The lead decides.`;
   return fallback;

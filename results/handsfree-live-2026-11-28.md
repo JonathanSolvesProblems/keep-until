@@ -21,8 +21,10 @@ in it matches one of the shipped recordings). The app's own record of the shift 
 
 ## What it showed, and what changed
 
-- **The can.** One read would have binned it. Whether the can is good (a 2029 date) or past (2023) is
-  not settled from the webcam frames: the stamp is embossed and faint. [X: what the can's bottom says]
+- **The can.** Its stamp says 2029: I checked the can itself after the run (the embossed stamp is too
+  faint to read in the webcam frames). So the first read was wrong, and on that read alone the app
+  would have binned a can that is good until 2029. The second, independent read disagreed, and the
+  can went to the sort lead instead.
 - **"empty" in the shift list.** The can's row was named "empty": the laptop's own check had written
   that word as the product name, no cloud read found a name, and the list fell back to it. The laptop's
   check also called the feta "orange slice". Fixed on web and Android: a name comes only from a full

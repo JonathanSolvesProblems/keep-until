@@ -80,7 +80,7 @@ private val DAMAGE_WORDS = mapOf("dent" to "dented", "bulge" to "bulging", "rust
 private fun asideReason(step: Step.Decided, fallback: String): String {
     if (step.reads.isEmpty()) return fallback
     val last = itemFacts(itemReads(step))
-    if (last.category == "chilled_or_frozen") return "Needs the fridge. The lead checks the cold chain."
+    if (last.category == "chilled_or_frozen") return "Needs the fridge. The sort lead checks it stayed cold."
     DAMAGE_WORDS[last.damage]?.let { return "The package is $it. The lead decides." }
     return fallback
 }

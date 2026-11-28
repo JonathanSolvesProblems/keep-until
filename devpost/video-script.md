@@ -22,7 +22,7 @@ Nothing has left the laptop. I turn it. Now the date faces the camera, so that o
 
 Feta needs the fridge, so it goes to the sort lead.
 
-Nothing gets binned on one read. This can: the first read saw 2023, a discard. A second, independent read disagreed, so a person checks it first.
+Nothing gets binned on one read. This can is good until 2029. The first read saw 2023, a discard. A second, independent read disagreed, so it goes to a person, not the bin.
 
 (the app, aloud: "Set aside for the lead.")
 
@@ -77,7 +77,7 @@ Nothing has left the laptop. The top comes next. The date faces the camera, so t
 | 3 | "I hold the carton up..." + the app's "Turn it" | LIVE: Jonathan's hand holds the real carton's front to the laptop webcam, hands-free on; "Turn it", badge "Checked on this laptop, nothing sent" | `broll/live-handsfree-2026-11-28-1117.mp4` (screen and app sound, 1920x1080), 12 to 20 s (the voice at 17.5 s) | recorded 2026-11-28 |
 | 4 | "I turn it..." + the app's "Keep. Until February 2029." | LIVE: the carton top `2027 FE 14` in the webcam, "Date in view. Reading it in the cloud.", then Keep until 14 FEB 2029, chart page 8 | same file, 26 to 36 s (the voice at 32.2 s) | recorded |
 | 5 | "Feta needs the fridge..." | LIVE: the feta tub, Set aside, the app says why | same file, 86 to 99 s (the voice at 94.6 s) | recorded |
-| 6a | "Nothing gets binned on one read. This can..." + the app's "Set aside for the lead." | LIVE: the can held bottom up; the answer panel shows the reason "two reads disagree on the date" | same file, 186 to 208 s (the voice at 206.0 s); pause on the reason text | recorded. Check the can's real date before narrating "2023" |
+| 6a | "Nothing gets binned on one read. This can..." + the app's "Set aside for the lead." | LIVE: the can held bottom up; the answer panel shows the reason "two reads disagree on the date" | same file, 186 to 208 s (the voice at 206.0 s); pause on the reason text | recorded. The can's stamp says 2029 (checked by hand) |
 | 6b | "When two reads do agree..." + the app's "Discard..." | Screen: the peanut butter jar dated 2021, red Discard, "Two reads agreed on the date", chart page 12; then slide 04 (32 discards, 0 wrong) | `broll/voice-sample-all-2026-11-27-0907.mp4`, 13 to 19 s (the voice is at 14.1 s); `devpost/gallery/04-discard.png` | recorded |
 | (spare) | | The 2026-11-27 runs of a clip of still photos, if a live shot does not cut well | `broll/handsfree-voice-1-2026-11-27-0844.mp4`: turn at 3.5 s, keep at 19 s, yogurt at 44.8 s | recorded |
 

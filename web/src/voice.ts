@@ -15,7 +15,7 @@ export const FIXED_LINES = {
   keep: "Keep.",
   discard: "Discard. Two reads agreed it is past its keep-until date.",
   aside: "Set aside for the lead.",
-  "aside-fridge": "Set aside for the lead. Needs the fridge. The lead checks the cold chain.",
+  "aside-fridge": "Set aside for the lead. Needs the fridge. The sort lead checks it stayed cold.",
   "aside-dented": "Set aside for the lead. The package is dented. The lead decides.",
   "aside-bulging": "Set aside for the lead. The package is bulging. The lead decides.",
   "aside-rusted": "Set aside for the lead. The package is rusted. The lead decides.",
