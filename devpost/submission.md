@@ -100,6 +100,7 @@ Every figure above is read from a file in the repository (`results/`, `shared/ga
 - Nobody at a food bank has used it yet. Everything here was measured on my own kitchen and pantry and on public photos.
 - Hands-free has run live once, with 6 items, on one laptop, plugged in. On battery my laptop throttles its GPU, a check takes 6 to 10 seconds, and hands-free switches itself off and says to plug it in. After an answer it waits for two empty checks, about 4 seconds, before it reads the next item. Gemini Nano's first start after Chrome opens has taken from 150 seconds to about 8 minutes, during which items are read in the cloud.
 - No Android phone has run Gemini Nano for this app. My Galaxy S24, the emulators and Firebase Test Lab's phones have no working on-device model, so Android has only run its cloud path, and says so on the screen.
+- A keep is decided on one read. On the 100 outside photos one keep was wrong: a stamp cut off after `25.05.2` read as 2028, with the model sure of it.
 - The model picks the chart row, and nothing grades that choice yet. The broth carton is filed under canned prepared foods, because the chart has no row for cartons.
 - Lot codes are not read, so a recall limited to certain lots always goes to the sort lead. All 16 recall cases ran in the cloud; the on-device fallback is not measured.
 
