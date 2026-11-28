@@ -1,7 +1,7 @@
 # Hands-free with real items and hands, 2026-11-28
 
 **The first live run: real items held up to the laptop's webcam, hands-free on, nobody touching the
-laptop. 122 checks on the laptop, 9 calls to the cloud, 6 items logged. Not graded: no answers were
+laptop. 122 checks on the laptop, 9 frames sent to the cloud (10 cloud reads, as the can was read twice), 6 items logged. Not graded: no answers were
 registered before the run, so this is a record of what happened, not a score.**
 
 Setup: the live site (https://keep-until-hybrid.web.app) in Chrome on my laptop, plugged in, Gemini

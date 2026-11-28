@@ -53,6 +53,10 @@ L = handsfree("results/handsfree-long-2026-11-26.md")
 # The 8-item test run a second time, with the voice on, for the video.
 L2 = handsfree("results/handsfree-long-2026-11-27.md")
 RUNS = {f"{r['looks']} checks, {r['calls']} calls" for r in (H, L, L2)}
+# The first live run with real items: frames sent and cloud reads differ (a second read re-reads a frame).
+LIVE = dict(zip(("looks", "frames", "reads", "items"), re.search(
+    r"(\d+) checks on the laptop, (\d+) frames sent to the cloud \((\d+) cloud reads[^)]*\), (\d+) items logged",
+    read("results/handsfree-live-2026-11-28.md")).groups()))
 if L2["items"] != L["items"]:
     sys.exit(f"the two 8-item runs differ ({L['items']} and {L2['items']}): say both, not 'the same'")
 
@@ -81,6 +85,12 @@ CLAIMS = [
     (r"app discarded (\d+) items", X["discarded"], "discards on the outside set"),
     (r"(\d+) wrong discards", X["wrong"], "wrong discards on the outside set"),
     (r"(\d+) times the second read", X["disagreed"], "second read disagreed, outside set"),
+    (r"settled (\d+) of 100 frames", str(int(L["looks"]) - int(L["calls"])), "frames settled on the laptop, 8-item run"),
+    (r"(\d+) frames sent to the cloud", LIVE["frames"], "frames sent to the cloud, live run"),
+    (r"\((\d+) cloud reads", LIVE["reads"], "cloud reads, live run"),
+    (r"checked (\d+) frames and sent \d+", LIVE["looks"], "frames checked, live run"),
+    (r"checked \d+ frames and sent (\d+)", LIVE["frames"], "frames sent, live run"),
+    (r"(\d+) frames sent to the cloud \(\d+ cloud reads[^)]*\), (\d+) items", LIVE["frames"], "live run frames"),
 ]
 # "none wrong" is a claim too: it holds only while the results file says 0.
 if X["wrong"] != "0":
@@ -113,8 +123,8 @@ for rel in DOCS:
             failures.append(f"{rel}: hands-free says {m[1]} checks and {m[2]} cloud calls, results say one of {sorted(RUNS)}")
     for m in re.finditer(r"(\d+) checks on the laptop", text):
         checked += 1
-        if m[1] not in (H["looks"], L["looks"], L2["looks"]):
-            failures.append(f"{rel}: hands-free says {m[1]} checks, results say {H['looks']}, {L['looks']} or {L2['looks']}")
+        if m[1] not in (H["looks"], L["looks"], L2["looks"], LIVE["looks"]):
+            failures.append(f"{rel}: hands-free says {m[1]} checks, results say {H['looks']}, {L['looks']}, {L2['looks']} or {LIVE['looks']}")
     for pattern, why in RETIRED:
         for m in re.finditer(pattern, text):
             line = text[: m.start()].count("\n") + 1

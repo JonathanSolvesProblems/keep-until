@@ -70,6 +70,7 @@ the 16 pantry photos three ways and downloads one file; grade it with
 
 | What | Result | File |
 |---|---|---|
+| Live: real items from my kitchen held up to the laptop's webcam on the live site, hands-free, not graded (no answers registered first) | 122 checks on the laptop, 9 frames sent to the cloud (10 cloud reads), 6 items; the broth kept until 14 FEB 2029, three fridge items set aside, a can sent to the lead when the second read disagreed | [live run](results/handsfree-live-2026-11-28.md) |
 | Hands-free on real Gemini Nano, 8 items and 16 photos, nobody touching the laptop, expected answers registered before the run | 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right | [8-item run](results/handsfree-long-2026-11-26.md) |
 | The same 8-item test run again the next morning, voice on, recorded for the video | 104 checks on the laptop, 6 calls to the cloud, the same 6 of 7 | [second run](results/handsfree-long-2026-11-27.md) |
 | Hands-free, the 70-second clip the replay plays | 31 checks on the laptop, 2 calls to the cloud, both items answered right | [70-second run](results/handsfree-clip-2026-11-26-plugged.md) |
@@ -94,12 +95,13 @@ only 2 show a date to log (both modes read 1 of them right). Date reading has it
 What it cannot do yet:
 
 - Nobody at a food bank has used it. Everything here was measured on my own pantry and on public photos.
-- Hands-free has run on clips of still photos, on one laptop, plugged in. In the 8-item run it
-  never found the small, upside-down date on a bag of chocolate chips and kept asking for it to be
-  turned. On battery my laptop throttles its GPU, a check takes 6 to 10 seconds, and hands-free
-  switches itself off and says so. Two tabs watching at once halve its speed.
-  Gemini Nano's first start after Chrome opens has taken about 8 minutes; items are read in the
-  cloud until it is ready.
+- Hands-free has run live once (6 items) and on clips of still photos, on one laptop, plugged in.
+  In the 8-item run it never found the small, upside-down date on a bag of chocolate chips and kept
+  asking for it to be turned. After an answer it waits for two empty checks, about 4 seconds,
+  before it reads the next item. On battery my laptop throttles its GPU, a check takes 6 to 10
+  seconds, and hands-free switches itself off and says so. Two tabs watching at once halve its speed.
+  Gemini Nano's first start after Chrome opens has taken from 150 seconds to about 8 minutes;
+  items are read in the cloud until it is ready.
 - An Android on-device result needs a phone on Google's Nano list (Pixel 9 or later, Galaxy S25 or
   later); Test Lab's phones, the emulators and my own Galaxy S24 run the cloud path and say so.
 - The model picks the chart row, and nothing grades that choice yet.
@@ -108,9 +110,9 @@ What it cannot do yet:
 
 ## Built on Firebase
 
-Firebase AI Logic (hybrid inference on web and Android: the photo check on-device with the
-cloud taking over when it cannot run, the date read in the cloud, and PREFER_IN_CLOUD for the
-recall check), App Check, Authentication (anonymous for volunteers,
+Firebase AI Logic (hybrid inference on web and Android: the photo check ONLY_ON_DEVICE, and when
+the browser or phone has no on-device model the volunteer presses Read item and the read goes to
+the cloud; the date read in the cloud; PREFER_IN_CLOUD for the recall check), App Check, Authentication (anonymous for volunteers,
 Google for the coordinator's sheet), Firestore (offline, append-only rules), Remote Config (the
 cloud model and each food bank's own policy over the chart), Performance Monitoring (a trace per
 read, tagged on-device or cloud), Cloud Functions with Cloud Scheduler (the daily recall pull, retried when the feed download

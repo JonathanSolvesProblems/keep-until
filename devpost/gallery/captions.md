@@ -3,7 +3,7 @@
 ## 01-keep.png
 
 ```
-Nobody pressed anything. The laptop saw the date, the cloud read it, and Food Banks Canada's chart said keep it until 2029.
+Hands-free: the laptop saw the date face, the cloud read the stamp, and Food Banks Canada's chart said keep it until 2029.
 ```
 
 ## 02-hands-free.png

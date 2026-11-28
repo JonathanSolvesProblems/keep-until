@@ -105,7 +105,8 @@ def discard_check():
     """The discard figures, from the results file scripts/discard_check.ts wrote up."""
     t = read("results/discard-check-2026-11-27.md")
     row = lambda label: re.search(rf"\| {label}[^|]*\| \**(\d+)\** \|", t)[1]
-    return {"discards": row("Discarded"), "still": row("still a discard"), "wrong": row("wrong discards"), "disagreed": row("The second read disagreed")}
+    return {"discards": row("Discarded"), "still": row("still a discard"), "wrong": row("wrong discards"), "disagreed": row("The second read disagreed"),
+            "photos": row("Photos"), "good": row("Still good by the chart")}
 
 
 X = discard_check()
@@ -165,7 +166,7 @@ SLIDES = [
         "headline": "Best before 2027. The chart says keep it until 2029.",
         "badge": "A real run on Gemini Nano, 2026-11-26, as the app replays it",
         "body": f'<img class="cap wide" src="{img("replay-keep.png")}">',
-        "caption": "Nobody pressed anything. The laptop saw the date, the cloud read it, and Food Banks Canada's chart said keep it until 2029.",
+        "caption": "Hands-free: the laptop saw the date face, the cloud read the stamp, and Food Banks Canada's chart said keep it until 2029.",
     },
     {
         "name": "problem",
@@ -217,7 +218,8 @@ SLIDES = [
 <tr><td>Discarded: two independent reads found the same date</td><td>{X['discards']}</td></tr>
 <tr><td>Still a discard with the date a volunteer confirmed</td><td>{X['still']}</td></tr>
 <tr><td>Second read disagreed, so the sort lead checks it</td><td>{X['disagreed']}</td></tr>
-<tr class="hi"><td colspan="2">The second read costs the lead {X['disagreed']} checks here. It is there so good food is never binned on one read.</td></tr>
+<tr><td>Still good by the chart, so a keep</td><td>{X['good']} of {X['photos']}</td></tr>
+<tr class="hi"><td colspan="2">Nearly every item here is past keeping, so this set tests discards, not keeps. The second read costs the lead {X['disagreed']} checks. It is there so good food is never binned on one read.</td></tr>
 </table>''',
         "caption": f"On 100 outside photos the app discarded {X['discards']} items, each after two reads agreed. {X['wrong']} were wrong by the volunteer-confirmed date.",
     },
@@ -251,8 +253,8 @@ SLIDES = [
         "name": "android",
         "headline": "The same sort table on Android",
         "badge": "Galaxy S24, a real phone; results/android-s24-2026-11-27.md",
-        "body": f'<img class="phone" src="{img("android-s24-reading.png")}"><img class="phone" src="{img("android-s24-discard.png")}">'
-        f'<div class="note">Same read loop, same chart, with Read item pinned under the thumb (hands-free is on the laptop only). The two gates agree on {GATE["stamps"]} date stamps and {GATE["decisions"]} chart decisions. On this Galaxy S24, with no on-device model, it reads in the cloud and says so: a 2021 jar, discarded only after two reads agreed on the date.</div>',
+        "body": f'<img class="phone" src="{img("android-s24-keep.png")}"><img class="phone" src="{img("android-s24-discard.png")}">'
+        f'<div class="note">Same read loop, same chart, with Read item pinned under the thumb (hands-free is on the laptop only). The two gates agree on {GATE["stamps"]} date stamps and {GATE["decisions"]} chart decisions. On this Galaxy S24, with no on-device model, it reads in the cloud and says so: the carton kept until 2029, a 2021 jar discarded only after two reads agreed on the date.</div>',
         "caption": f"Android has the same read loop and chart, matching the web on {GATE['decisions']} decisions. My Galaxy S24 has no Nano, so it reads in the cloud.",
     },
     {

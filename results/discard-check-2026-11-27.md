@@ -33,7 +33,7 @@ read, so the confirmed date is the only thing changed.
 - The rule that a discard needs a second, independent read has a cost here and no catch: 26 times the
   second read did not find the same date, the item went to the sort lead, and in all 26 the first
   read alone would have been right. The wrong discard the rule exists for happened on my own pantry
-  photos (a 2027 stamp read as 2026 on a bag of chocolate chips, `devpost/gallery/08-refusal.png`).
+  photos (a 2027 stamp read as 2026 on a bag of chocolate chips, `devpost/gallery/03-refusal.png`).
   The rule trades a person's check for the chance of good food binned on one read.
 
 ## Limits

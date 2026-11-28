@@ -1,6 +1,7 @@
-// The hybrid reader: one Firebase AI Logic model configured for both paths. With
-// PREFER_ON_DEVICE the SDK runs Gemini Nano in Chrome when it is available and falls back
-// to the cloud model when it is not; every result records which one answered.
+// The readers. At the sort table the photo check is ONLY_ON_DEVICE (makeTriageModel: Gemini Nano
+// in Chrome, nothing leaves the laptop) and the full read of the label is the cloud's. makeModel
+// takes whichever mode the testing tools pick (on-device only, cloud only, prefer on-device), so the
+// three can be compared on the same photos. Every result records which one answered.
 
 import { getGenerativeModel, InferenceMode, ThinkingLevel, type GenerativeModel } from "firebase/ai";
 import { trace } from "firebase/performance";
