@@ -24,6 +24,10 @@ let firstReadAloneRight = 0;
 let shouldKeep = 0;
 const keptGoodFoodAs: Record<string, number> = {};
 const changed: string[] = [];
+const answers: Record<string, number> = {};
+const otherAsides: Record<string, number> = {};
+let kept = 0;
+const wrongKeeps: string[] = [];
 for (const r of run.results) {
   const s = r.step;
   const today = r.at.slice(0, 10);
@@ -40,6 +44,18 @@ for (const r of run.results) {
     secondReadDisagreed++;
     if (expected === "DISCARD") firstReadAloneRight++;
   }
+  // Everything else the app said, so the table accounts for all 100 photos.
+  answers[said(s)] = (answers[said(s)] ?? 0) + 1;
+  if (said(s) === "KEEP") {
+    kept++;
+    // A keep is wrong when the confirmed date would not have been kept: the side a single read decides.
+    if (expected !== "KEEP") wrongKeeps.push(`${r.file}: read ${s.parsed?.iso ?? "no exact date"}, confirmed ${truth.get(r.file)!.printed}: ${expected}`);
+  }
+  if (said(s) === "SET_ASIDE" && !String(s.route ?? "").includes("disagreed")) {
+    const why = String(s.verdict?.reason ?? "");
+    const k = /refrigerat|chilled|fridge|frozen|freez/i.test(why) ? "fridge or freezer" : "another reason";
+    otherAsides[k] = (otherAsides[k] ?? 0) + 1;
+  }
   if (said(s) !== "DISCARD") continue;
   discards++;
   if (confirmed.kind === "exact" && confirmed.iso === s.parsed.iso) sameDate++;
@@ -48,7 +64,7 @@ for (const r of run.results) {
 }
 console.log(
   JSON.stringify(
-    { photos: run.results.length, discards, sameDate, stillDiscard, wrongDiscards: discards - stillDiscard, secondReadDisagreed, firstReadAloneRight, shouldKeep, keptGoodFoodAs, changed },
+    { photos: run.results.length, discards, sameDate, stillDiscard, wrongDiscards: discards - stillDiscard, secondReadDisagreed, firstReadAloneRight, shouldKeep, keptGoodFoodAs, changed, answers, otherAsides, kept, wrongKeeps },
     null,
     1,
   ),

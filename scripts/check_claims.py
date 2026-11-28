@@ -42,7 +42,8 @@ def date_reading():
 def discards():
     t = read("results/discard-check-2026-11-27.md")
     row = lambda label: re.search(rf"\| {label}[^|]*\| \**(\d+)\** \|", t)[1]
-    return {"discarded": row("Discarded"), "wrong": row("wrong discards"), "disagreed": row("The second read disagreed")}
+    return {"discarded": row("Discarded"), "wrong": row("wrong discards"), "disagreed": row("The second read disagreed"),
+            "kept": row("Kept by the app"), "wrong_keeps": row("wrong keeps")}
 
 
 A, R, D, X = ablation(), recall(), date_reading(), discards()
@@ -85,6 +86,8 @@ CLAIMS = [
     (r"app discarded (\d+) items", X["discarded"], "discards on the outside set"),
     (r"(\d+) wrong discards", X["wrong"], "wrong discards on the outside set"),
     (r"(\d+) times the second read", X["disagreed"], "second read disagreed, outside set"),
+    (r"(\d+) wrong keeps?\b", X["wrong_keeps"], "wrong keeps on the outside set"),
+    (r"kept (\d+) items?, (?:and )?\d+ (?:was|were) wrong", X["kept"], "keeps on the outside set"),
     (r"settled (\d+) of 100 frames", str(int(L["looks"]) - int(L["calls"])), "frames settled on the laptop, 8-item run"),
     (r"(\d+) frames sent to the cloud", LIVE["frames"], "frames sent to the cloud, live run"),
     (r"\((\d+) cloud reads", LIVE["reads"], "cloud reads, live run"),

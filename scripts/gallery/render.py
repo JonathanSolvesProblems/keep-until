@@ -109,7 +109,9 @@ def discard_check():
     t = read("results/discard-check-2026-11-27.md")
     row = lambda label: re.search(rf"\| {label}[^|]*\| \**(\d+)\** \|", t)[1]
     return {"discards": row("Discarded"), "still": row("still a discard"), "wrong": row("wrong discards"), "disagreed": row("The second read disagreed"),
-            "photos": row("Photos"), "good": row("Still good by the chart")}
+            "photos": row("Photos"), "good": row("Still good by the chart"), "kept": row("Kept by the app"),
+            "wrong_keeps": row("wrong keeps"),
+            "rest": str(sum(int(row(k)) for k in ("Set aside for the fridge", "Set aside for another reason", "Asked to turn", "Nothing in view")))}
 
 
 X = discard_check()
@@ -217,12 +219,13 @@ SLIDES = [
         "headline": f"{X['discards']} discards, {X['wrong']} wrong",
         "badge": "results/discard-check-2026-11-27.md; photo by Open Food Facts contributors, CC BY-SA 4.0",
         "body": f'''<div class="stack"><img class="cap" src="{img("discard-peanut.png")}" style="width:860px"></div>
-<table class="small"><tr><th>100 photos of products sold in Canada</th><th>Items</th></tr>
-<tr><td>Discarded: two independent reads found the same date</td><td>{X['discards']}</td></tr>
-<tr><td>Still a discard with the date an Open Food Facts volunteer confirmed</td><td>{X['still']}</td></tr>
-<tr><td>Second read disagreed, so the sort lead checks it</td><td>{X['disagreed']}</td></tr>
-<tr><td>Still good by the chart, so a keep</td><td>{X['good']} of {X['photos']}</td></tr>
-<tr class="hi"><td colspan="2">Nearly every item here is past keeping, so this set tests discards, not keeps. The second read costs the lead {X['disagreed']} checks. It is there so good food is never binned on one read.</td></tr>
+<table class="tiny" style="width:520px"><tr><th>100 photos, products sold in Canada</th><th>Items</th></tr>
+<tr><td>Discarded: two reads agreed on the date</td><td>{X['discards']}</td></tr>
+<tr><td>Still a discard by the date an Open Food Facts volunteer confirmed</td><td>{X['still']}</td></tr>
+<tr><td>Reads disagreed: the sort lead checks it</td><td>{X['disagreed']}</td></tr>
+<tr><td>Kept</td><td>{X['kept']} ({X['wrong_keeps']} wrong)</td></tr>
+<tr><td>Fridge items, unclear dates, turn it, nothing in view</td><td>{X['rest']}</td></tr>
+<tr class="hi"><td colspan="2">Most items here are past keeping, so this set tests discards. The one wrong answer is a keep: a cut-off year read as 2028.</td></tr>
 </table>''',
         "caption": f"On 100 outside photos the app discarded {X['discards']} items, each after two reads agreed. {X['wrong']} were wrong by the volunteer-confirmed date.",
     },

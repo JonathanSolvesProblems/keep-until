@@ -11,7 +11,7 @@ Keep Until
 ## Tagline
 
 ```
-A food bank volunteer holds up a donated item and hears keep, set aside or discard by Food Banks Canada's chart, while Gemini Nano watches on the laptop and none of 32 discards on real photos was wrong.
+A food bank volunteer holds up a donated item and hears keep, set aside or discard, using Food Banks Canada's chart, while Gemini Nano watches on the laptop and none of 32 discards on real photos was wrong.
 ```
 
 ## Platforms
@@ -89,7 +89,7 @@ The hybrid gives up one photo, and neither of its misses is a wrong keep or disc
 
 **Date reading, on outside photos.** 100 products sold in Canada whose expiry date an Open Food Facts volunteer confirmed, registered before the run: the app read the same date on 71 of 100. A reviewer then looked at each of the 29 misses. On 14 the package prints two dates and the app read the best-before, use-by or expiry date where the confirmed one was the packed-on or production date; 2 were clear misreads by the app.
 
-**Discards: 32, and none wrong.** Most of those photos are years old: by the chart, 99 of the 100 items are past keeping, so this set tests discards, not keeps. The app discarded 32 items, each after two independent reads found the same date, and every one is still a discard when the chart is given the date the Open Food Facts volunteer confirmed (`scripts/discard_check.ts`). The second-read rule has a cost: 26 times the second read did not find the same date, so the item went to the sort lead, and the first read alone would have been right. Binning good food is the chocolate chips: one cloud read took their 2027 stamp for 2026 and said discard, which is why the second read exists.
+**Discards: 32, and none wrong.** Most of those photos are years old: by the chart, 99 of the 100 items are past keeping, so this set tests discards, not keeps. The app discarded 32 items, each after two independent reads found the same date, and every one is still a discard when the chart is given the date the Open Food Facts volunteer confirmed (`scripts/discard_check.ts`). The second-read rule has a cost: 26 times the second read did not find the same date, so the item went to the sort lead, and the first read alone would have been right. Binning good food is the chocolate chips: one cloud read took their 2027 stamp for 2026 and said discard, which is why the second read exists. The one wrong answer in the set is a keep: the app kept 2 items, 1 was wrong, an energy bar whose stamp is cut off after `25.05.2`, read as 2028 where the confirmed date makes it a discard. A keep is decided on one read.
 
 **Recalls.** 16 pairs of a real Government of Canada recall notice and a same-brand item, expected answers committed before each run: Gemini 16 of 16, brand plus a product word 11 of 16, brand alone 6 of 16. The second set of 8 is the hard cases on purpose (chocolate chip cookies against a recall of the same brand's gingersnaps).
 

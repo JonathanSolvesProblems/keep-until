@@ -19,11 +19,26 @@ on the dates already read.
 | of which the first read alone would have been a right discard | 26 |
 | Still good by the chart with the confirmed date | 1 |
 | of which the app kept | 1 |
+| Kept by the app | 2 |
+| wrong keeps (the confirmed date makes it a discard) | **1** |
+| Set aside for the fridge or freezer | 27 |
+| Set aside for another reason (no clear date, the read could not settle it) | 8 |
+| Asked to turn the item | 4 |
+| Nothing in view | 1 |
 
 The chart row is the one the model chose, and the date kind (best-before or expiry) is the one it
 read, so the confirmed date is the only thing changed.
 
+Every photo is in one row: 32 discarded, 26 sent to the lead when the reads disagreed, 27 set aside for
+the fridge or freezer, 8 set aside for another reason, 4 asked to be turned, 1 with nothing in view, 2
+kept (the extended `scripts/discard_check.ts`, 2026-11-28).
+
 ## What it shows
+
+- **One wrong keep.** An energy bar's stamp is cut off after `25.05.2`; the app read `25.05.28`, kept it
+  until 2028, and the Open Food Facts volunteer confirmed `25.05.20`, which the chart makes a discard. A
+  keep is decided on one read, so a misread or cut-off year can keep food the chart would discard. The
+  other keep (a vinegar, which the chart gives no limit) is right.
 
 - Every photo is a real package sold in Canada, photographed by an Open Food Facts contributor, most
   of them years ago. So most dates are long past, which is what makes this a test of discards.
