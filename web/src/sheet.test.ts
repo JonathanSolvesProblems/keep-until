@@ -19,7 +19,7 @@ vi.mock("firebase/auth", () => {
   }
   return {
     GoogleAuthProvider,
-    linkWithPopup: vi.fn(async (_u: unknown, p: GoogleAuthProvider) => ({ user: { uid: "anon-1" }, scopes: p.scopes })),
+    linkWithPopup: vi.fn(async (_u: unknown, p: GoogleAuthProvider) => ({ user: { uid: "anon-1", email: "coordinator@example.org" }, scopes: p.scopes })),
     signInWithPopup: vi.fn(),
   };
 });
@@ -61,7 +61,8 @@ describe("the food bank's sheet", () => {
     expect((calls[0].body as { properties: { title: string } }).properties.title).toBe("Keep Until stock: Demo food bank");
     expect(calls[1].url).toContain("/sheet-1/values/");
     expect((calls[1].body as { values: string[][] }).values[0][0]).toBe("Logged at");
-    expect(sheetUrl()).toBe("https://docs.google.com/spreadsheets/d/sheet-1/edit");
+    // Opened under the account that made it, not the browser's default Google account.
+    expect(sheetUrl()).toBe("https://docs.google.com/spreadsheets/d/sheet-1/edit?authuser=coordinator%40example.org");
   });
 
   it("appends a logged item as one row", async () => {

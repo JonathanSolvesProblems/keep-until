@@ -29,6 +29,7 @@ function forgetSheet(): void {
   try {
     localStorage.removeItem("keepuntil.sheetId");
     localStorage.removeItem("keepuntil.sheetOwner");
+    localStorage.removeItem("keepuntil.sheetAccount");
   } catch {
     // storage blocked: nothing was kept either
   }
@@ -46,7 +47,11 @@ export function connectFailure(e: unknown): string {
 
 export function sheetUrl(): string | null {
   const id = store("sheetId");
-  return id ? `https://docs.google.com/spreadsheets/d/${id}/edit` : null;
+  if (!id) return null;
+  // Opened under the account that made it: with several Google accounts in the browser, the
+  // default one got "You need access" on the first live try (2026-11-28).
+  const account = store("sheetAccount");
+  return `https://docs.google.com/spreadsheets/d/${id}/edit${account ? `?authuser=${encodeURIComponent(account)}` : ""}`;
 }
 
 function queue(): string[][] {
@@ -99,6 +104,8 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
   // gets its own sheet rather than one it cannot write to.
   const owner = store("sheetOwner");
   if (owner && owner !== result.user.uid) forgetSheet();
+  const email = result.user.email ?? result.user.providerData?.find((p) => p.providerId === "google.com")?.email ?? null;
+  if (email) store("sheetAccount", email);
   if (!store("sheetId")) {
     const created = await (
       await sheets("", {
