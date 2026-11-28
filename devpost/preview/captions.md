@@ -1,9 +1,9 @@
 # Preview images and captions, in upload order
 
-## 1-keep.png
+## 1-live.png
 
 ```
-Hands-free: the laptop saw the date face, the cloud read the stamp, and Food Banks Canada's chart said keep it until 2029.
+Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. The broth carton: keep until 14 FEB 2029.
 ```
 
 ## 2-problem.png
@@ -12,28 +12,28 @@ Hands-free: the laptop saw the date face, the cloud read the stamp, and Food Ban
 From a guest post on Food Banks Canada's blog, about households. A sort table makes the same call on every donated item.
 ```
 
-## 3-live.png
-
-```
-Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. The broth carton: keep until 14 FEB 2029.
-```
-
-## 4-hands-free.png
+## 3-hands-free.png
 
 ```
 8 items, 16 photos played to the camera: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right.
 ```
 
-## 5-can.png
+## 4-can.png
 
 ```
 Live: the first read saw 2023 and would have binned a can good until 2029. The second read disagreed, so it went to the sort lead.
 ```
 
-## 6-discard.png
+## 5-discard.png
 
 ```
 100 outside photos: 71 of 100 dates read right. Each of 32 discards came after two reads agreed; 26 disagreements went to the sort lead.
+```
+
+## 6-built.png
+
+```
+Nano watches on the laptop, the cloud reads dates, Food Banks Canada's chart decides in code, and a daily function checks recalls.
 ```
 
 ## 7-android.png

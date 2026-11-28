@@ -342,7 +342,7 @@ SLIDES = [
     },
     {
         "name": "live",
-        "headline": "Live: a real carton, the laptop's webcam, hands-free",
+        "headline": "Live: best before 2027, kept until 2029",
         "badge": "results/handsfree-live-2026-11-28.md, on the live site",
         "body": f'<img class="cap" src="{img("live-keep.png")}" style="width:930px"><div class="note">The front: "turn it", from the laptop alone. The top: <code>2027 FE 14</code>, read in the cloud. Gemini Nano checked {LIVE['looks']} frames and sent {LIVE['frames']}.</div>',
         "caption": f"Live, real items: Gemini Nano checked {LIVE['looks']} frames and sent {LIVE['frames']} to the cloud. The broth carton: keep until 14 FEB 2029.",
@@ -366,7 +366,8 @@ SLIDES = [
 # Upload order: the hero, then the on-device moment, then the story.
 ORDER = ["keep", "hands-free", "refusal", "discard", "problem", "two-photos", "hybrid", "dates", "built", "aside", "recall", "android", "honesty", "limits", "sources"]
 # The submission's preview: at most eight, in the demo video's order.
-PREVIEW = ["keep", "problem", "live", "hands-free", "can", "discard", "android", "sheet"]
+# The live keep opens it (real hands, real carton); the replay's keep is in the full gallery.
+PREVIEW = ["live", "problem", "hands-free", "can", "discard", "built", "android", "sheet"]
 PREV = ROOT / "devpost" / "preview"
 PREV.mkdir(exist_ok=True)
 for old in PREV.glob("*.png"):
@@ -462,6 +463,8 @@ with sync_playwright() as p:
         caps.append(f"## {i:02d}-{s['name']}.png\n\n```\n{s['caption']}\n```\n")
         print(f"ok {out.name} caption {len(s['caption'])} chars")
     prev_caps = []
+    for old in PREV.glob("[0-9]-*.png"):  # names follow the order, so a reorder leaves no stale image
+        old.unlink()
     for i, name in enumerate(PREVIEW, 1):
         s = BY_NAME[name]
         assert len(s["caption"]) <= 140, f"caption over 140 for {name}: {len(s['caption'])}"

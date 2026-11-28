@@ -24,13 +24,13 @@ yogurt lid, then a jar of peanut butter dated 2021 that the chart says to discar
 
 ## In pictures
 
-In the order of the demo video. Every number in them is read from a file in `results/`.
+Every number in them is read from a file in `results/`.
 
 | | |
 |---|---|
-| ![The hero answer: Keep until 14 FEB 2029](devpost/preview/1-keep.png) Hands-free: the laptop saw the date face, the cloud read the stamp, and the chart said keep it until 2029. | ![The problem](devpost/preview/2-problem.png) From a guest post on Food Banks Canada's blog: people bin good food because of the date on it. |
-| ![Live, real items](devpost/preview/3-live.png) Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. | ![Hands-free, graded](devpost/preview/4-hands-free.png) 8 items, 16 photos: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right. |
-| ![The can](devpost/preview/5-can.png) Live: one read would have binned a can good until 2029. The second read disagreed. | ![Discard only when two reads agree](devpost/preview/6-discard.png) On 100 outside photos: 71 dates read right, and each of 32 discards came after two reads agreed. |
+| ![Live: best before 2027, kept until 2029](devpost/preview/1-live.png) Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. The broth carton: keep until 14 FEB 2029. | ![The problem](devpost/preview/2-problem.png) From a guest post on Food Banks Canada's blog: people bin good food because of the date on it. |
+| ![Hands-free, graded](devpost/preview/3-hands-free.png) 8 items, 16 photos: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right. | ![The can](devpost/preview/4-can.png) Live: one read would have binned a can good until 2029. The second read disagreed. |
+| ![Discard only when two reads agree](devpost/preview/5-discard.png) On 100 outside photos: 71 dates read right, and each of 32 discards came after two reads agreed. | ![What runs where](devpost/preview/6-built.png) Nano watches on the laptop, the cloud reads dates, Food Banks Canada's chart decides in code. |
 | ![Android](devpost/preview/7-android.png) The same read loop and chart on Android, on a Galaxy S24. | ![The food bank's own sheet](devpost/preview/8-sheet.png) Each item becomes a row in the food bank's own Google Sheet; recalls are checked every morning. |
 
 ## How to run it
