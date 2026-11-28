@@ -219,7 +219,7 @@ SLIDES = [
         "body": f'''<div class="stack"><img class="cap" src="{img("discard-peanut.png")}" style="width:860px"></div>
 <table class="small"><tr><th>100 photos of products sold in Canada</th><th>Items</th></tr>
 <tr><td>Discarded: two independent reads found the same date</td><td>{X['discards']}</td></tr>
-<tr><td>Still a discard with the date a volunteer confirmed</td><td>{X['still']}</td></tr>
+<tr><td>Still a discard with the date an Open Food Facts volunteer confirmed</td><td>{X['still']}</td></tr>
 <tr><td>Second read disagreed, so the sort lead checks it</td><td>{X['disagreed']}</td></tr>
 <tr><td>Still good by the chart, so a keep</td><td>{X['good']} of {X['photos']}</td></tr>
 <tr class="hi"><td colspan="2">Nearly every item here is past keeping, so this set tests discards, not keeps. The second read costs the lead {X['disagreed']} checks. It is there so good food is never binned on one read.</td></tr>

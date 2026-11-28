@@ -12,7 +12,7 @@ in it matches one of the shipped recordings). The app's own record of the shift 
 
 | Item | What the app did | Spoken |
 |---|---|---|
-| Campbell's chicken broth carton | The laptop saw no date on the front: "Turn it", nothing sent. Top: `2027 FE 14`, **Keep until 14 FEB 2029** (canned prepared meals, chart page 8) | "Turn it, so the date faces the camera." "Keep. Until February 2029." |
+| Campbell's chicken broth carton | The laptop saw no date on the front: "Turn it", nothing sent. On a second look it took the front's print for a date and sent that frame to the cloud, which found no date. Top: `2027 FE 14`, **Keep until 14 FEB 2029** (canned prepared meals, chart page 8) | "Turn it, so the date faces the camera." "Keep. Until February 2029." |
 | Saputo feta | Set aside: needs the fridge | "Set aside for the lead. Needs the fridge. The lead checks the cold chain." |
 | Saputo feta, shown again | Set aside, a second row (see below) | the same |
 | A can, held bottom up | First read `2023 12 13`, a discard by the chart; the second, independent read found `OC 2029FYPY 0319 12 13` and disagreed, so **set aside for the lead instead of binned** | "Set aside for the lead." |
