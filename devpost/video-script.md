@@ -1,5 +1,12 @@
 # Demo video: script and shot list
 
+**Final cut (2026-11-28): `out/keep-until-demo.mp4`, 1:49, 1920x1080, from Jonathan's narration
+(`broll/narration-take-2026-11-28.mp4`) with the app's own spoken lines placed in short gaps. Built by
+`tmp/video/assets.py`, `tmp/video/build.py` (audio, captions and the vidkit edit plan) and
+`tmp/video/fix_audio.py` (48 kHz, no digital silence, clean packets). Thumbnail
+`out/thumbs/thumbnail-demo.jpg`; upload text in `out/keep-until-demo.metadata.md`. A 53-second Short
+for the channel (not the submission): `out/keep-until-short.mp4`.**
+
 Target 80 to 95 seconds (the rules allow 3 minutes). Narration recorded first (one take, plain
 voice), b-roll cut to it afterwards with the `demo-video` skill. Raw footage goes in `broll/`
 (gitignored). The last shot is the made thing landing where the food bank already works: the row
