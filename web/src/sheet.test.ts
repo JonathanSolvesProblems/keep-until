@@ -44,6 +44,9 @@ beforeEach(() => {
       failNext = false;
       return { ok: false, status: 503, text: async () => "unavailable", json: async () => ({}) };
     }
+    if (url.includes("fields=sheets.properties")) {
+      return { ok: true, status: 200, text: async () => "", json: async () => ({ sheets: [{ properties: { title: "Sort log", sheetId: 7 } }] }) };
+    }
     return { ok: true, status: 200, text: async () => "", json: async () => ({ spreadsheetId: "sheet-1" }) };
   });
   vi.resetModules();
@@ -63,6 +66,11 @@ describe("the food bank's sheet", () => {
     expect((calls[1].body as { values: string[][] }).values[0][0]).toBe("Logged at");
     // Opened under the account that made it, not the browser's default Google account.
     expect(sheetUrl()).toBe("https://docs.google.com/spreadsheets/d/sheet-1/edit?authuser=coordinator%40example.org");
+    // Columns sized so a row reads without clicking a cell, and the header in bold.
+    const format = calls.find((c) => c.url.endsWith("/sheet-1:batchUpdate"));
+    const requests = (format?.body as { requests: { updateDimensionProperties?: { range: { sheetId: number } } }[] }).requests;
+    expect(requests.filter((r) => r.updateDimensionProperties)).toHaveLength(12);
+    expect(requests[0].updateDimensionProperties?.range.sheetId).toBe(7);
   });
 
   it("appends a logged item as one row", async () => {

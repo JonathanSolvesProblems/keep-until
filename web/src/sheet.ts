@@ -123,8 +123,34 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
       body: JSON.stringify({ values: [HEADER] }),
     });
   }
+  await formatSheet(store("sheetId")!);
   await flush();
   return { url: sheetUrl()!, uid: result.user.uid };
+}
+
+// Column widths in pixels, in HEADER order: wide enough that a row reads without clicking a cell.
+const WIDTHS = [170, 240, 130, 280, 150, 110, 100, 110, 420, 90, 220, 200];
+
+/**
+ * Sizes the columns and bolds the header, on every connect (it costs one call and is the same each
+ * time). The first live sheet cut every product and reason off at 100 pixels. A failure here never
+ * stops the sheet from working.
+ */
+async function formatSheet(id: string): Promise<void> {
+  try {
+    const meta = await (await sheets(`/${id}?fields=sheets.properties`, { method: "GET" })).json();
+    const tab = (meta.sheets as { properties?: { title?: string; sheetId?: number } }[] | undefined)?.find((s) => s.properties?.title === TAB)?.properties?.sheetId;
+    if (tab === undefined) return;
+    const requests = [
+      ...WIDTHS.map((pixelSize, i) => ({
+        updateDimensionProperties: { range: { sheetId: tab, dimension: "COLUMNS", startIndex: i, endIndex: i + 1 }, properties: { pixelSize }, fields: "pixelSize" },
+      })),
+      { repeatCell: { range: { sheetId: tab, startRowIndex: 0, endRowIndex: 1 }, cell: { userEnteredFormat: { textFormat: { bold: true } } }, fields: "userEnteredFormat.textFormat.bold" } },
+    ];
+    await sheets(`/${id}:batchUpdate`, { method: "POST", body: JSON.stringify({ requests }) });
+  } catch (e) {
+    console.warn("sheet formatting skipped", e);
+  }
 }
 
 export function sheetConnected(): boolean {
