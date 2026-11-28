@@ -87,7 +87,7 @@ Faces: the webcam shows Jonathan's face in parts of the live take; crop to the i
 choice.
 | 7 | "The same read runs on Android." | The Galaxy S24, new design: the carton top read (print head on Read item, then Keep until 14 FEB 2029 printing), then the 2021 jar read and discarded after two reads agreed, the tallies counting | `broll/android-s24-2026-11-27-2102.mp4` (portrait, 80 s, starts in the app; carton keep at about 24 to 30 s, jar read and discard at 65 to 72 s) | recorded 2026-11-27 21:02. The 0840 take is the old design, trimmed of the home screen; do not use it |
 | 8 | "Every morning..." | Slide 11 (recall table), then the shift-start recall line on the app's banner | `devpost/gallery/11-recall.png`; the banner is in every web recording ("Recall check: nothing to pull. 238 food recalls...") | ready |
-| 9 | "And each item lands..." | The food bank's Google Sheet with the new row appearing | screen recording of the sheet in Chrome | needs Jonathan's Google sign-in |
+| 9 | "And each item lands..." | LIVE: the broth read hands-free (Turn it, then Keep until 14 FEB 2029, "Row added" by the sheet link), then the food bank's Google Sheet with its rows: Campbell's Chicken, 2027 FE 14, Best before, Keep, 2029-02-14 | `tmp/cut/s09a-sheet-read.mp4` (43 s, cropped to the page), then `tmp/cut/s09b-sheet-rows.mp4` (7 s; zoom in on rows 1 to 3) | recorded 2026-11-28 |
 
 Longer cut, if there is room: `broll/handsfree-voice-long-2026-11-27-0854.mp4` is the full 8-item
 run with the voice (275 s, 13 spoken answers). Sped up 8x under the line about hands-free, it shows
@@ -99,8 +99,9 @@ all 16 photos and the "104 checks on the laptop, 6 calls to the cloud" title at 
 app's sound: `s03-live-turn` (8 s), `s04-live-keep` (10 s), `s05-live-feta` (13 s), `s06a-live-can`
 (22 s), `s06b-sample-discard` (6 s, cropped below the address bar: the raw recording shows the tab
 strip, including a personal mail tab, and the taskbar), `s06c-discard-slide` (4 s), `s07a-android-keep`
-(8 s), `s07b-android-discard` (8 s), `s08-recall-slide` (5 s). Shot 9 (the sheet) and the narration
-are still to record.
+(8 s), `s07b-android-discard` (8 s), `s08-recall-slide` (5 s), `s09a-sheet-read` (43 s), `s09b-sheet-rows`
+(7 s), and a spare `s05b-live-bag-newline` (a frozen bag set aside with the new fridge line, 20 s). Only
+the narration is still to record.
 
 ## Rules for the cut
 
