@@ -21,7 +21,7 @@ One cloud read took a 2027 stamp for May 2026 and said discard. Now nothing is b
 ## 04-discard.png
 
 ```
-On 100 outside photos the app discarded 32 items, each after two reads agreed. 0 were wrong by the volunteer-confirmed date.
+100 outside photos: 71 of 100 dates read right. Each of 32 discards came after two reads agreed; 26 disagreements went to the sort lead.
 ```
 
 ## 05-problem.png
@@ -33,7 +33,7 @@ From a guest post on Food Banks Canada's blog, about households. A sort table ma
 ## 06-two-photos.png
 
 ```
-The front has no date, so the laptop says turn it and sends nothing. The top has the date. Both photos settle the item together.
+The front has no date, so the laptop says turn it and sends nothing. The top has the date. The app answers from both photos together.
 ```
 
 ## 07-hybrid.png
@@ -63,7 +63,7 @@ Fridge items, damaged packages and dates two reads disagree on are set aside for
 ## 11-recall.png
 
 ```
-Each morning a function lists same-brand recalls; Gemini settles them at shift start. Gemini 16 of 16; brand plus a product word 11 of 16.
+Each morning a function lists same-brand recalls; Gemini decides them at shift start. Gemini 16 of 16; brand plus a product word 11 of 16.
 ```
 
 ## 12-android.png
@@ -81,7 +81,7 @@ The headline figures are checked against the results files they came from, on ev
 ## 14-limits.png
 
 ```
-Not yet used at a food bank; hands-free shown on a clip, plugged in; no Android Nano run; the chart row is the model's pick; no lot codes.
+Not yet used at a food bank; hands-free run live once, plugged in; no Android Nano run; the chart row is the model's pick; no lot codes.
 ```
 
 ## 15-sources.png

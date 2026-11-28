@@ -35,6 +35,11 @@ kept (the extended `scripts/discard_check.ts`, 2026-11-28).
 
 ## What it shows
 
+- **What it cannot show.** Only 1 of the 100 items is still good by the confirmed date, so a wrong
+  discard was possible on that one item alone. This set measures date reading and what the
+  two-read rule costs, not how often good food would be binned; that needs a set of items still
+  good past their dates (noted 2026-11-28, after a judge read).
+
 - **One wrong keep.** An energy bar's stamp is cut off after `25.05.2`; the app read `25.05.28`, kept it
   until 2028, and the Open Food Facts volunteer confirmed `25.05.20`, which the chart makes a discard. A
   keep is decided on one read, so a misread or cut-off year can keep food the chart would discard. The

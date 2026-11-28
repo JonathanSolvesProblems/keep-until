@@ -115,6 +115,8 @@ def discard_check():
 
 
 X = discard_check()
+# Gemini Nano reading dates alone, on the same 100 photos (results/nano-alone-2026-11-27.md).
+NANO_DATES = re.search(r"Gemini Nano read (\d+) of 100 dates right", read("results/nano-alone-2026-11-27.md"))[1]
 CLAIMS_OUT = claims_output()
 
 # The clip's scenes, as committed in results/handsfree-clip-2026-11-26-plugged.md.
@@ -185,8 +187,8 @@ SLIDES = [
         "headline": "Front for the name, top for the date: one item",
         "badge": "The same run: the laptop said turn it by itself, nothing sent",
         "body": f'<div class="stack" style="width:100%"><div class="pair"><img class="cap" src="{img("replay-turn.png")}"><img class="cap" src="{img("replay-keep.png")}"></div>'
-        '<p class="under" style="max-width:none">Left: the front has a name and no date, so Gemini Nano on the laptop says turn it, and nothing goes to the cloud. Right: the top has the date, so one cloud read settles the item from both photos.</p></div>',
-        "caption": "The front has no date, so the laptop says turn it and sends nothing. The top has the date. Both photos settle the item together.",
+        '<p class="under" style="max-width:none">Left: the front has a name and no date, so Gemini Nano on the laptop says turn it, and nothing goes to the cloud. Right: the top has the date, so one cloud read answers for the item from both photos.</p></div>',
+        "caption": "The front has no date, so the laptop says turn it and sends nothing. The top has the date. The app answers from both photos together.",
     },
     {
         "name": "hybrid",
@@ -216,18 +218,18 @@ SLIDES = [
     },
     {
         "name": "discard",
-        "headline": f"{X['discards']} discards, {X['wrong']} wrong",
+        "headline": "Discard only when two reads agree",
         "badge": "results/discard-check-2026-11-27.md; photo by Open Food Facts contributors, CC BY-SA 4.0",
         "body": f'''<div class="stack"><img class="cap" src="{img("discard-peanut.png")}" style="width:860px"></div>
 <table class="tiny" style="width:520px"><tr><th>100 photos, products sold in Canada</th><th>Items</th></tr>
+<tr><td>Dates read right in the cloud (Gemini Nano alone: {NANO_DATES})</td><td>{D['right']}</td></tr>
 <tr><td>Discarded: two reads agreed on the date</td><td>{X['discards']}</td></tr>
-<tr><td>Still a discard by the date an Open Food Facts volunteer confirmed</td><td>{X['still']}</td></tr>
 <tr><td>Reads disagreed: the sort lead checks it</td><td>{X['disagreed']}</td></tr>
 <tr><td>Kept</td><td>{X['kept']} ({X['wrong_keeps']} wrong)</td></tr>
 <tr><td>Fridge items, unclear dates, turn it, nothing in view</td><td>{X['rest']}</td></tr>
-<tr class="hi"><td colspan="2">Most items here are past keeping, so this set tests discards. The one wrong answer is a keep: a cut-off year read as 2028.</td></tr>
+<tr class="hi"><td colspan="2">{100 - int(X['good'])} of these 100 are past keeping by the confirmed date, so the set tests reading and discards, not keeps. The one wrong answer is a keep: a cut-off year read as 2028.</td></tr>
 </table>''',
-        "caption": f"On 100 outside photos the app discarded {X['discards']} items, each after two reads agreed. {X['wrong']} were wrong by the volunteer-confirmed date.",
+        "caption": f"100 outside photos: {D['right']} dates read right. Each of {X['discards']} discards came after two reads agreed; {X['disagreed']} disagreements went to the sort lead.",
     },
     {
         "name": "aside",
@@ -246,7 +248,7 @@ SLIDES = [
             for _, n, i, exp, rb, okb, rk, okk, dm, okm in R["rows"]
         )
         + f"</table><p class=\"bigline\">Both sets, 16 cases: Gemini {R['model']}. Brand plus a product word {R['keyword']}. Brand alone {R['rule']}.</p></div>",
-        "caption": f"Each morning a function lists same-brand recalls; Gemini settles them at shift start. Gemini {R['model']}; brand plus a product word {R['keyword']}.",
+        "caption": f"Each morning a function lists same-brand recalls; Gemini decides them at shift start. Gemini {R['model']}; brand plus a product word {R['keyword']}.",
     },
     {
         "name": "phone",
@@ -306,7 +308,7 @@ SLIDES = [
 <div class="arrow">date and food type</div>
 <div class="lane"><h3>In code</h3><p><b>Food Banks Canada's chart</b></p><p>Keep until, set aside, or discard</p><p class="why">Gemini reads the stamp; the chart makes the call. Same gate on Web and Android.</p></div>
 </div>
-<p class="strip"><b>Lands in:</b> the food bank's Google Sheet and Firestore &nbsp; <b>Every morning:</b> Cloud Functions + Scheduler check recalls; Gemini (PREFER_IN_CLOUD) settles them at shift start &nbsp; <b>Also:</b> App Check, Auth, Remote Config, Performance Monitoring, Crashlytics, Hosting</p>""",
+<p class="strip"><b>Lands in:</b> the food bank's Google Sheet and Firestore &nbsp; <b>Every morning:</b> Cloud Functions + Scheduler check recalls; Gemini (PREFER_IN_CLOUD) decides them at shift start &nbsp; <b>Also:</b> App Check, Auth, Remote Config, Performance Monitoring, Crashlytics, Hosting</p>""",
         "caption": "Nano watches on the laptop, the cloud reads dates, Food Banks Canada's chart decides in code, and a daily function checks recalls.",
     },
     {
@@ -315,12 +317,12 @@ SLIDES = [
         "badge": "Stated on the project page and, where it applies, on the screen",
         "body": """<ul class="limits">
 <li><b>Nobody at a food bank has used it yet.</b> Everything was measured on my own pantry and on public photos.</li>
-<li><b>Hands-free has run on a clip of still photos, on one laptop, plugged in.</b> On battery the laptop is too slow for it, and the app says to plug it in. Gemini Nano's first start has taken about 8 minutes.</li>
+<li><b>Hands-free has run live once, with 6 items, on one laptop, plugged in.</b> On battery the laptop is too slow for it, and the app says to plug it in. Gemini Nano's first start has taken about 8 minutes.</li>
 <li><b>No Android phone has run Gemini Nano for it.</b> My Galaxy S24, emulators and Test Lab phones have no working on-device model, so Android has only run its cloud path.</li>
 <li><b>The model picks the chart row,</b> and nothing grades that choice yet.</li>
 <li><b>Lot codes are not read.</b> A recall limited to certain lots always goes to the sort lead.</li>
 </ul>""",
-        "caption": "Not yet used at a food bank; hands-free shown on a clip, plugged in; no Android Nano run; the chart row is the model's pick; no lot codes.",
+        "caption": "Not yet used at a food bank; hands-free run live once, plugged in; no Android Nano run; the chart row is the model's pick; no lot codes.",
     },
     {
         "name": "sources",
@@ -349,7 +351,7 @@ SLIDES = [
         "name": "can",
         "headline": "One read would have binned a can good until 2029",
         "badge": "Live run, 2026-11-28; the can's stamp checked by hand",
-        "body": f'<img class="cap" src="{img("can-reason.png")}" style="width:930px"><div class="note">First read: 2023, a discard by the chart. A second, independent read: 2029. They disagree, so a person checks it before anything is binned.</div>',
+        "body": f'<img class="cap" src="{img("can-reason.png")}" style="width:930px"><div class="note">First read: 2023, a discard by the chart. A second, independent read copied the stamp shown here: 2029. They disagree, so a person checks it before anything is binned.</div>',
         "caption": "Live: the first read saw 2023 and would have binned a can good until 2029. The second read disagreed, so it went to the sort lead.",
     },
     {

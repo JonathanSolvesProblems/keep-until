@@ -30,7 +30,7 @@ In the order of the demo video. Every number in them is read from a file in `res
 |---|---|
 | ![The hero answer: Keep until 14 FEB 2029](devpost/preview/1-keep.png) Hands-free: the laptop saw the date face, the cloud read the stamp, and the chart said keep it until 2029. | ![The problem](devpost/preview/2-problem.png) From a guest post on Food Banks Canada's blog: people bin good food because of the date on it. |
 | ![Live, real items](devpost/preview/3-live.png) Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. | ![Hands-free, graded](devpost/preview/4-hands-free.png) 8 items, 16 photos: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right. |
-| ![The can](devpost/preview/5-can.png) Live: one read would have binned a can good until 2029. The second read disagreed. | ![32 discards, 0 wrong](devpost/preview/6-discard.png) On 100 outside photos: 32 discards, each after two reads agreed, 0 wrong. |
+| ![The can](devpost/preview/5-can.png) Live: one read would have binned a can good until 2029. The second read disagreed. | ![Discard only when two reads agree](devpost/preview/6-discard.png) On 100 outside photos: 71 dates read right, and each of 32 discards came after two reads agreed. |
 | ![Android](devpost/preview/7-android.png) The same read loop and chart on Android, on a Galaxy S24. | ![The food bank's own sheet](devpost/preview/8-sheet.png) Each item becomes a row in the food bank's own Google Sheet; recalls are checked every morning. |
 
 ## How to run it
@@ -66,14 +66,14 @@ the 16 pantry photos three ways and downloads one file; grade it with
   bilingual two-letter months ("2027 FE 14"). The app re-prints the stamp large, then the date in
   words, then the decision and the chart row and page it came from.
 - **One item, two photos.** A carton's front shows the name and no date; its top shows the date
-  and no name. The app asks for the side it is missing and settles from both photos.
+  and no name. The app asks for the side it is missing and answers from both photos.
 - **Nothing is binned on one read.** A discard needs a second read that finds the same date. A
   year far from today (a cut-off "2027" read as "5037") is refused, and the item goes to the lead.
 - **Lands where the food bank already works.** Each item becomes a row in the food bank's own
   Google Sheet (Drive file access only, queued while offline), and in Firestore.
 - **Keeps watching after the shift.** A scheduled Cloud Function pulls the Government of Canada
   recall feed every morning and lists kept items that share a brand with a food recall. At the
-  next shift start Gemini settles each one: pull it, check the lot code, or no match.
+  next shift start Gemini decides each one: pull it, check the lot code, or no match.
 - **Says what it could not do.** "This laptop could not check it", "Google could not verify this
   browser", "No name in this photo": limits are stated on the screen where they apply.
 
@@ -90,7 +90,7 @@ the 16 pantry photos three ways and downloads one file; grade it with
 | Gemini Nano alone on the laptop | 4 of 15 | [ablation](results/ablation-inference-mode.md) |
 | Gemini Nano alone, re-measured on Chrome's newer on-device model | 4 of 15 pantry photos; 13 of 100 outside dates read right (the cloud: 71) | [Nano alone](results/nano-alone-2026-11-27.md) |
 | Date reading, 100 photos of products sold in Canada, dates confirmed by Open Food Facts volunteers, registered before the run | 71 of 100 read right; of the 29 misses, 14 read the best-before where the confirmed date was the packed-on date, 2 clear misreads | [date control](results/date-control-off-ca-2026-11-22.md) |
-| Were the discards right? The same 100 photos, the chart re-run with each volunteer-confirmed date | 32 discards, 0 wrong discards; 26 times the second read disagreed and the item went to the lead; 1 wrong keep (a cut-off year) | [discard check](results/discard-check-2026-11-27.md) |
+| Were the discards right? The same 100 photos, the chart re-run with each volunteer-confirmed date | 32 discards, all still discards by the confirmed date (99 of the 100 items are past keeping, so this tests reading and discards, not keeps); 26 times the second read disagreed and the item went to the lead; 1 wrong keep (a cut-off year) | [discard check](results/discard-check-2026-11-27.md) |
 | Recall check, 16 real notice and item pairs in two sets, answers registered before each run | Gemini 16 of 16, brand plus a product word 11 of 16, brand alone 6 of 16 | [recall control](results/recall-control-2026-11-22.md) |
 | Android gate against the web gate | identical on 294 stamps and 2,580 chart decisions | `shared/gate-vectors.json` |
 | Android on Firebase Test Lab (Pixel 10, Pixel 11, Galaxy S26) | 14 of 15 on the cloud path; on-device unavailable (stub AICore) | [Test Lab](results/android-testlab-2026-11-19.md) |

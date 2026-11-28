@@ -43,7 +43,7 @@ def discards():
     t = read("results/discard-check-2026-11-27.md")
     row = lambda label: re.search(rf"\| {label}[^|]*\| \**(\d+)\** \|", t)[1]
     return {"discarded": row("Discarded"), "wrong": row("wrong discards"), "disagreed": row("The second read disagreed"),
-            "kept": row("Kept by the app"), "wrong_keeps": row("wrong keeps")}
+            "kept": row("Kept by the app"), "wrong_keeps": row("wrong keeps"), "good": row("Still good by the chart")}
 
 
 A, R, D, X = ablation(), recall(), date_reading(), discards()
@@ -94,6 +94,13 @@ CLAIMS = [
     (r"checked (\d+) frames and sent \d+", LIVE["looks"], "frames checked, live run"),
     (r"checked \d+ frames and sent (\d+)", LIVE["frames"], "frames sent, live run"),
     (r"(\d+) frames sent to the cloud \(\d+ cloud reads[^)]*\), (\d+) items", LIVE["frames"], "live run frames"),
+    (r"(\d+) frames checked, \d+ sent to the cloud", LIVE["looks"], "frames checked, live run (tagline)"),
+    (r"\d+ frames checked, (\d+) sent to the cloud", LIVE["frames"], "frames sent, live run (tagline)"),
+    (r"handled (\d+) of (?:the )?100 frames", str(int(L["looks"]) - int(L["calls"])), "frames handled on the laptop, 8-item run"),
+    (r"All (\d+) discards came after two reads", X["discarded"], "discards on the outside set"),
+    (r"(\d+) of the 100 items are past keeping", str(100 - int(X["good"])), "items past keeping on the outside set"),
+    (r"dates right, Gemini Nano alone (\d+)", NANO.split()[0], "Nano alone, outside dates"),
+    (r"its cost here is (\d+) items", X["disagreed"], "second read disagreed, outside set"),
 ]
 # "none wrong" is a claim too: it holds only while the results file says 0.
 if X["wrong"] != "0":
@@ -105,6 +112,9 @@ RETIRED = [
     (r"Broccoli", "a made-up product name from a required schema field (fixed 2026-11-15)"),
     (r"\bexpired\b(?![\"'])", "best-before food is never 'expired' (charter law 17); quote it only"),
     (r"on-device (?:works|runs) on Android", "no Android phone has run Gemini Nano for this app yet"),
+    (r"none of (?:its )?\d+ discards", "99 of the 100 outside items are past keeping, so zero wrong discards proves little; not a headline (2026-11-28)"),
+    (r"\d+ discards, \d+ wrong", "99 of the 100 outside items are past keeping, so zero wrong discards proves little; not a headline (2026-11-28)"),
+    (r"free tier allows", "the project is on pay-as-you-go since 2026-11-16, so the free-tier limit no longer applies"),
 ]
 
 failures = []

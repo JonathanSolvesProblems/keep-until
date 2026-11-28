@@ -33,7 +33,7 @@ Live: the first read saw 2023 and would have binned a can good until 2029. The s
 ## 6-discard.png
 
 ```
-On 100 outside photos the app discarded 32 items, each after two reads agreed. 0 were wrong by the volunteer-confirmed date.
+100 outside photos: 71 of 100 dates read right. Each of 32 discards came after two reads agreed; 26 disagreements went to the sort lead.
 ```
 
 ## 7-android.png
