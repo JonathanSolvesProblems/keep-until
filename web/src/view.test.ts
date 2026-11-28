@@ -57,6 +57,16 @@ describe("spokenAnswer: the answer said aloud says only what the screen shows", 
     expect(spokenAnswer(step)?.key).toBe("aside-no-date");
     expect(spokenAnswer(verdict({ decision: "SET_ASIDE", reason: "x" }, read({ damage: "dent" })))?.key).toBe("aside-dented");
   });
+  it("re-prints the stamp the date came from, not the disagreeing second read's (the can, 2026-11-28)", () => {
+    const step = {
+      kind: "verdict",
+      reads: [read({ date_text: "2023 12 13", category: "canned_fruit_veg" }), read({ date_text: "OC 2029FYPY 0319 12 13", category: "unclear" })],
+      parsed: { kind: "exact", iso: "2023-12-13" },
+      verdict: { decision: "SET_ASIDE", pastPrintedDate: true, reason: "two reads disagree on the date (2023-12-13 vs 2029-10-01), so a person checks it before anything is binned" },
+      route: "in_cloud: model chose log → second read (in_cloud) disagreed → set aside",
+    } as unknown as Step;
+    expect(viewOf(step).stamp).toEqual({ code: "2023 12 13", plain: "Best before 13 December 2023" });
+  });
   it("asks for the item to be turned, and stays silent over an empty table", () => {
     expect(spokenAnswer({ kind: "need_date_photo", reads: [], route: "" })?.words).toBe("Turn it, so the date faces the camera.");
     expect(spokenAnswer({ kind: "need_date_photo", want: "name", reads: [], route: "" })?.key).toBe("turn-name");

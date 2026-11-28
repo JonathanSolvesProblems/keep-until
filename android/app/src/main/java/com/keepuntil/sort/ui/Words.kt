@@ -100,7 +100,10 @@ fun answerOf(step: Step): Answer = when (step) {
         var code: String? = null
         var plain: String? = null
         val exact = step.parsed as? ParsedDate.Exact
-        val read = step.reads.lastOrNull { it.read.dateText.isNotEmpty() }
+        // The confirming read is appended last. When it disagreed, its stamp is not the one the
+        // date below came from (the web's first live run showed one read's stamp over the other's date).
+        val reads = if (step.route.contains("second read (")) step.reads.dropLast(1) else step.reads
+        val read = reads.lastOrNull { it.read.dateText.isNotEmpty() }
         if (exact != null && read != null) {
             val kind = when (read.read.dateKind) { "expiry" -> "Expiry"; "packaged_on" -> "Packaged on"; else -> "Best before" }
             // Only the date itself is re-printed: a lot code on the same line is not.

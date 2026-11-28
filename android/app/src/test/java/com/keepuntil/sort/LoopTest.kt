@@ -239,6 +239,22 @@ class LoopTest {
     }
 
     @Test
+    fun `re-prints the stamp the date came from, not the disagreeing second read's`() {
+        val (item, _) = toItemRead(top, chart)
+        val first = ReadResult(item.copy(dateText = "2023 12 13", dateKind = "best_before"), "in_cloud", 1, "only_in_cloud", true)
+        val second = ReadResult(item.copy(dateText = "OC 2029FYPY 0319 12 13", dateKind = "best_before"), "in_cloud", 1, "only_in_cloud", true)
+        val step = Step.Decided(
+            listOf(first, second),
+            com.keepuntil.sort.gate.ParsedDate.Exact("2023-12-13", "day"),
+            com.keepuntil.sort.gate.Verdict("SET_ASIDE", null, true, "two reads disagree on the date"),
+            "in_cloud: model chose log → second read (in_cloud) disagreed → set aside",
+        )
+        val a = answerOf(step)
+        assertEquals("2023 12 13", a.stampCode)
+        assertEquals("Best before 13 December 2023", a.stampPlain)
+    }
+
+    @Test
     fun `never takes a name from the phone's own check`() {
         val (item, _) = toItemRead(top, chart)
         val check = item.copy(product = "empty", dateText = "", why = "triage: package yes, date in view yes, fridge no")

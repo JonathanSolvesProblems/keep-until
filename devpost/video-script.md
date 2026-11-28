@@ -20,9 +20,13 @@ Nothing has left the laptop. I turn it. Now the date faces the camera, so that o
 
 (the app, aloud: "Keep. Until February 2029.")
 
-Yogurt needs the fridge, so it goes to the sort lead.
+Feta needs the fridge, so it goes to the sort lead.
 
-Nothing gets binned on one read. A discard needs two independent reads of the same date. On a hundred outside photos it discarded thirty-two items, and none of them was wrong.
+Nothing gets binned on one read. This can: the first read saw 2023, a discard. A second, independent read disagreed, so a person checks it first.
+
+(the app, aloud: "Set aside for the lead.")
+
+When two reads do agree, it discards. On a hundred outside photos it discarded thirty-two items, and none of them was wrong.
 
 (the app, aloud: "Discard. Two reads agreed it is past its keep-until date.")
 
@@ -70,11 +74,17 @@ Nothing has left the laptop. The top comes next. The date faces the camera, so t
 |---|---|---|---|---|
 | 1 | "A donated carton of broth..." | Close-up of the carton top, `2027 FE 14 02146`, in a hand | film: phone, 4K, the real carton | needs Jonathan |
 | 2 | "At a food bank sort table..." | Sort table with donations (no people's faces) | film at the sort shift; fallback: a kitchen table of donations | needs Jonathan (fallback is fine) |
-| 3L to 5L | "I hold the carton up...", "I turn it...", "Yogurt..." | The live take above: hands, items, screen and voice in one shot | film: phone over the shoulder | needs Jonathan, laptop plugged in. Replaces 3 to 5 |
-| 3 | "I hold the carton up..." + the app's "Turn it" | Screen: hands-free on, carton front, "Turn it", badge "Checked on this laptop" | `broll/handsfree-voice-1-2026-11-27-0844.mp4`, 0 to 6 s (the voice is at 3.5 s) | recorded 2026-11-27, voice on |
-| 4 | "I turn it..." + the app's "Keep. Until February 2029." | Screen: carton top, Keep until 14 FEB 2029, chart page 8 | same file, 13 to 23 s (the voice is at 19 s) | recorded |
-| 5 | "Yogurt needs the fridge..." | Screen: yogurt lid, Set aside, the app says why | same file, 40 to 50 s (the voice is at 44.8 s) | recorded |
-| 6 | "Nothing gets binned on one read..." + the app's "Discard..." | Screen: the peanut butter jar dated 2021, red Discard, "Two reads agreed on the date", chart page 12; then slide 09 (32 discards, 0 wrong) | `broll/voice-sample-all-2026-11-27-0907.mp4`, 13 to 19 s (the voice is at 14.1 s); `devpost/gallery/09-discard.png` | recorded |
+| 3 | "I hold the carton up..." + the app's "Turn it" | LIVE: Jonathan's hand holds the real carton's front to the laptop webcam, hands-free on; "Turn it", badge "Checked on this laptop, nothing sent" | `broll/live-handsfree-2026-11-28-1117.mp4` (screen and app sound, 1920x1080), 12 to 20 s (the voice at 17.5 s) | recorded 2026-11-28 |
+| 4 | "I turn it..." + the app's "Keep. Until February 2029." | LIVE: the carton top `2027 FE 14` in the webcam, "Date in view. Reading it in the cloud.", then Keep until 14 FEB 2029, chart page 8 | same file, 26 to 36 s (the voice at 32.2 s) | recorded |
+| 5 | "Feta needs the fridge..." | LIVE: the feta tub, Set aside, the app says why | same file, 86 to 99 s (the voice at 94.6 s) | recorded |
+| 6a | "Nothing gets binned on one read. This can..." + the app's "Set aside for the lead." | LIVE: the can held bottom up; the answer panel shows the reason "two reads disagree on the date" | same file, 186 to 208 s (the voice at 206.0 s); pause on the reason text | recorded. Check the can's real date before narrating "2023" |
+| 6b | "When two reads do agree..." + the app's "Discard..." | Screen: the peanut butter jar dated 2021, red Discard, "Two reads agreed on the date", chart page 12; then slide 04 (32 discards, 0 wrong) | `broll/voice-sample-all-2026-11-27-0907.mp4`, 13 to 19 s (the voice is at 14.1 s); `devpost/gallery/04-discard.png` | recorded |
+| (spare) | | The 2026-11-27 runs of a clip of still photos, if a live shot does not cut well | `broll/handsfree-voice-1-2026-11-27-0844.mp4`: turn at 3.5 s, keep at 19 s, yogurt at 44.8 s | recorded |
+
+The live take skips: 36 to 86 s (the broth answered, next item waiting), 99 to 186 s (the feta shown a
+second time, then waiting), 208 to 297 s (Philadelphia and parmesan, both fridge; usable as a spare).
+Faces: the webcam shows Jonathan's face in parts of the live take; crop to the item or keep it, his
+choice.
 | 7 | "The same read runs on Android." | The Galaxy S24, new design: the carton top read (print head on Read item, then Keep until 14 FEB 2029 printing), then the 2021 jar read and discarded after two reads agreed, the tallies counting | `broll/android-s24-2026-11-27-2102.mp4` (portrait, 80 s, starts in the app; carton keep at about 24 to 30 s, jar read and discard at 65 to 72 s) | recorded 2026-11-27 21:02. The 0840 take is the old design, trimmed of the home screen; do not use it |
 | 8 | "Every morning..." | Slide 11 (recall table), then the shift-start recall line on the app's banner | `devpost/gallery/11-recall.png`; the banner is in every web recording ("Recall check: nothing to pull. 238 food recalls...") | ready |
 | 9 | "And each item lands..." | The food bank's Google Sheet with the new row appearing | screen recording of the sheet in Chrome | needs Jonathan's Google sign-in |

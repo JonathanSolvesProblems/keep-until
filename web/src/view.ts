@@ -122,7 +122,10 @@ interface View {
 
 function stampOf(step: Step): View["stamp"] {
   if (step.kind !== "verdict" || step.parsed?.kind !== "exact") return undefined;
-  const read = [...step.reads].reverse().find((r) => r.read.date_text);
+  // The confirming read is appended last. When it disagreed, its stamp is not the one the date
+  // below came from: on the first live run the can showed one read's stamp over the other's date.
+  const reads = step.route.includes("second read (") ? step.reads.slice(0, -1) : step.reads;
+  const read = [...reads].reverse().find((r) => r.read.date_text);
   if (!read) return undefined;
   const kind = read.read.date_kind === "expiry" ? "Expiry" : read.read.date_kind === "packaged_on" ? "Packaged on" : "Best before";
   // Only the date itself is re-printed: a lot code on the same line ("2027 FE 14 02146") is not.
