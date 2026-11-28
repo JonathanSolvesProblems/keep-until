@@ -24,4 +24,9 @@ class PrintedNameTest {
         assertEquals("Chipits", printedName("", "Chipits"))
         assertEquals("Chipits", printedName("Chipits", ""))
     }
+
+    @Test
+    fun `keeps a brand with no Latin letters`() {
+        assertEquals("농심 Shin Ramyun", printedName("농심", "Shin Ramyun"))
+    }
 }

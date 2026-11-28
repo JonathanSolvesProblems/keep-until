@@ -164,13 +164,23 @@ export function printedName(brand: string, product: string): string {
   const p = product.trim();
   // Letters and digits only, so "Campbell's" and "CAMPBELL’S" count as the same brand.
   const plain = (x: string) => x.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
-  const name = b && plain(p).includes(plain(b)) ? p : [b, p].filter(Boolean).join(" ");
+  // A brand with no Latin letters or digits ("농심") plains to "", which every name contains.
+  const name = b && plain(b) && plain(p).includes(plain(b)) ? p : [b, p].filter(Boolean).join(" ");
   if (!b) return name;
   const words = name.split(/\s+/);
   const n = b.split(/\s+/).length;
-  const brandAt = (i: number) => plain(words.slice(i, i + n).join(" ")) === plain(b);
+  const brandAt = (i: number) => plain(b) !== "" && plain(words.slice(i, i + n).join(" ")) === plain(b);
   while (words.length > n && brandAt(0) && brandAt(n)) words.splice(0, n);
   return words.join(" ");
+}
+
+/**
+ * The reads that describe the item. A confirming read that disagreed is why the item was set
+ * aside, not a description of it: its stamp and date text stay out of the screen, the record's
+ * fields and the sheet (the can's live run printed one read's stamp over the other's date).
+ */
+export function itemReads(step: { reads: ReadResult[]; route: string }): ReadResult[] {
+  return step.route.includes("second read (") ? step.reads.slice(0, -1) : step.reads;
 }
 
 /** What earlier photos showed, as one line for the next read's prompt. */

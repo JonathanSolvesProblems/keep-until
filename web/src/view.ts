@@ -1,7 +1,7 @@
 // What the volunteer sees: the printed answer, the shift record and the read-by badge, in
 // plain words (charter law 14: internal strings never reach the screen).
 
-import { itemFacts, printedName, type Step } from "./ai/loop";
+import { itemFacts, itemReads, printedName, type Step } from "./ai/loop";
 import type { ReadResult } from "./ai/reader";
 import { asideLine, fixedLine, keepLine, type Spoken } from "./voice";
 
@@ -102,7 +102,7 @@ const DAMAGE_WORDS: Record<string, string> = { dent: "dented", bulge: "bulging",
  * explain it (fridge, damage), so the model's sentence never reaches the screen as the reason.
  */
 function asideReason(step: Extract<Step, { kind: "verdict" }>, fallback: string): string {
-  const last = step.reads.length ? itemFacts(step.reads) : undefined;
+  const last = step.reads.length ? itemFacts(itemReads(step)) : undefined;
   if (last?.category === "chilled_or_frozen") return "Needs the fridge. The lead checks the cold chain.";
   const damage = last ? DAMAGE_WORDS[last.damage] : undefined;
   if (damage) return `The package is ${damage}. The lead decides.`;
@@ -124,8 +124,7 @@ function stampOf(step: Step): View["stamp"] {
   if (step.kind !== "verdict" || step.parsed?.kind !== "exact") return undefined;
   // The confirming read is appended last. When it disagreed, its stamp is not the one the date
   // below came from: on the first live run the can showed one read's stamp over the other's date.
-  const reads = step.route.includes("second read (") ? step.reads.slice(0, -1) : step.reads;
-  const read = [...reads].reverse().find((r) => r.read.date_text);
+  const read = [...itemReads(step)].reverse().find((r) => r.read.date_text);
   if (!read) return undefined;
   const kind = read.read.date_kind === "expiry" ? "Expiry" : read.read.date_kind === "packaged_on" ? "Packaged on" : "Best before";
   // Only the date itself is re-printed: a lot code on the same line ("2027 FE 14 02146") is not.
@@ -235,7 +234,7 @@ export function renderAnswer(container: HTMLElement, step: Step, handsFree = fal
 export function renderRow(step: Step, thumb: string): HTMLLIElement | null {
   if (step.kind !== "verdict") return null;
   const v = viewOf(step);
-  const last = step.reads.length ? itemFacts(step.reads) : undefined;
+  const last = step.reads.length ? itemFacts(itemReads(step)) : undefined;
   const li = el("li", `row verdict--${v.cls}`);
   const img = el("img");
   img.src = thumb;

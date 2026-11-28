@@ -7,6 +7,7 @@ import com.keepuntil.sort.gate.ParsedDate
 import com.keepuntil.sort.loop.ReadResult
 import com.keepuntil.sort.loop.Step
 import com.keepuntil.sort.loop.itemFacts
+import com.keepuntil.sort.loop.itemReads
 import com.keepuntil.sort.loop.printedName
 import java.util.Locale
 
@@ -78,7 +79,7 @@ private val DAMAGE_WORDS = mapOf("dent" to "dented", "bulge" to "bulging", "rust
 /** A set-aside reason built from the read's own fields, so a model's sentence is never the reason on screen. */
 private fun asideReason(step: Step.Decided, fallback: String): String {
     if (step.reads.isEmpty()) return fallback
-    val last = itemFacts(step.reads)
+    val last = itemFacts(itemReads(step))
     if (last.category == "chilled_or_frozen") return "Needs the fridge. The lead checks the cold chain."
     DAMAGE_WORDS[last.damage]?.let { return "The package is $it. The lead decides." }
     return fallback
@@ -102,8 +103,7 @@ fun answerOf(step: Step): Answer = when (step) {
         val exact = step.parsed as? ParsedDate.Exact
         // The confirming read is appended last. When it disagreed, its stamp is not the one the
         // date below came from (the web's first live run showed one read's stamp over the other's date).
-        val reads = if (step.route.contains("second read (")) step.reads.dropLast(1) else step.reads
-        val read = reads.lastOrNull { it.read.dateText.isNotEmpty() }
+        val read = itemReads(step).lastOrNull { it.read.dateText.isNotEmpty() }
         if (exact != null && read != null) {
             val kind = when (read.read.dateKind) { "expiry" -> "Expiry"; "packaged_on" -> "Packaged on"; else -> "Best before" }
             // Only the date itself is re-printed: a lot code on the same line is not.
@@ -143,7 +143,7 @@ fun readBy(step: Step, phoneHasModel: Boolean): String {
 
 /** The name shown in the shift list: brand and product as printed, or the chart row the gate used. */
 fun itemName(step: Step.Decided): String {
-    val last = if (step.reads.isEmpty()) null else itemFacts(step.reads)
+    val last = if (step.reads.isEmpty()) null else itemFacts(itemReads(step))
     val name = printedName(last?.brand.orEmpty(), last?.product.orEmpty())
     return name.ifEmpty { step.verdict.chart?.label ?: "Item with no name in view" }
 }

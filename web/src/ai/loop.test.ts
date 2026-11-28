@@ -8,7 +8,7 @@ vi.mock("firebase/performance", () => ({
 }));
 
 import type { GenerativeModel } from "firebase/ai";
-import { afterRead, itemFacts, printedName, processItem, watchStep, WATCH_START, type LoopModels, type Step } from "./loop";
+import { afterRead, itemFacts, itemReads, printedName, processItem, watchStep, WATCH_START, type LoopModels, type Step } from "./loop";
 import { readBy } from "../view";
 
 const TODAY = "2026-11-15";
@@ -424,5 +424,17 @@ describe("printedName: the brand said once", () => {
     expect(printedName("Yum", "Natural Peanut Butter")).toBe("Yum Natural Peanut Butter");
     expect(printedName("", "Chipits")).toBe("Chipits");
     expect(printedName("Chipits", "")).toBe("Chipits");
+  });
+  it("keeps a brand with no Latin letters, which would otherwise match every name", () => {
+    expect(printedName("농심", "Shin Ramyun")).toBe("농심 Shin Ramyun");
+  });
+});
+
+describe("itemReads: a disagreeing second read is not a description of the item", () => {
+  const r = (date_text: string) => ({ read: { date_text } , source: "in_cloud", ms: 1, mode: "only_in_cloud", valid: true }) as never;
+  it("leaves out the confirming read when one was made, and keeps every read otherwise", () => {
+    expect(itemReads({ reads: [r("2023 12 13"), r("OC 2029")], route: "x → second read (in_cloud) disagreed → set aside" })).toHaveLength(1);
+    expect(itemReads({ reads: [r("2027 FE 14"), r("2027 FE 14")], route: "in_cloud: photos together give the row and the date" })).toHaveLength(2);
+    expect(itemReads({ reads: [r("2021")], route: "x → confirming read failed (boom) → set aside" })).toHaveLength(1);
   });
 });

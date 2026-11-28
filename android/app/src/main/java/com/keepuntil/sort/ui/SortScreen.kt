@@ -81,6 +81,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -344,20 +347,25 @@ private fun AnswerPanel(state: SortState, motion: Boolean) {
     // The arrival, in four beats: the new colour runs across the panel from the left, the way the
     // head lays ink (blending yellow into red passed through a muddy orange), the word sets, the
     // date prints, then the reason and the badge.
+    // An answer arrives once. The panel lives in a lazy list, so scrolling it away and back rebuilds
+    // it: the last answer that played is kept across that (rememberSaveable), so an old answer
+    // never replays as if it had just landed. A new one starts from nothing in its first frame.
+    var played by rememberSaveable { mutableIntStateOf(0) }
+    val fresh = motion && state.answerSeq > 0 && state.answerSeq != played
+    val start = if (fresh) 0f else 1f
     var under by remember { mutableStateOf(bg) }
     var over by remember { mutableStateOf(bg) }
-    val flood = remember { Animatable(1f) }
-    val word = remember { Animatable(1f) }
-    val print = remember { Animatable(1f) }
-    val rest = remember { Animatable(1f) }
+    val flood = remember(state.answerSeq) { Animatable(start) }
+    val word = remember(state.answerSeq) { Animatable(start) }
+    val print = remember(state.answerSeq) { Animatable(start) }
+    val rest = remember(state.answerSeq) { Animatable(start) }
     LaunchedEffect(state.answerSeq) {
-        if (state.answerSeq == 0 || !motion) {
+        if (!fresh) {
             under = bg; over = bg
-            flood.snapTo(1f); word.snapTo(1f); print.snapTo(1f); rest.snapTo(1f)
             return@LaunchedEffect
         }
+        played = state.answerSeq
         under = over; over = bg
-        flood.snapTo(0f); word.snapTo(0f); print.snapTo(0f); rest.snapTo(0f)
         launch { flood.animateTo(1f, tween(260, easing = FastOutSlowInEasing)) }
         delay(90)
         launch { word.animateTo(1f, tween(240, easing = FastOutSlowInEasing)) }
@@ -374,7 +382,9 @@ private fun AnswerPanel(state: SortState, motion: Boolean) {
     )
 
     Column(
-        Modifier.padding(horizontal = 16.dp).graphicsLayer { alpha = stale }.fillMaxWidth().clip(RoundedCornerShape(6.dp))
+        // A live region, so TalkBack says each answer as it lands (the web panel is aria-live).
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+            .padding(horizontal = 16.dp).graphicsLayer { alpha = stale }.fillMaxWidth().clip(RoundedCornerShape(6.dp))
             .drawBehind {
                 drawRect(under)
                 drawRect(over, size = androidx.compose.ui.geometry.Size(size.width * flood.value, size.height))

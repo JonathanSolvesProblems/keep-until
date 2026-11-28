@@ -18,6 +18,7 @@ import com.keepuntil.sort.gate.ParsedDate
 import com.keepuntil.sort.gate.Policy
 import com.keepuntil.sort.loop.Step
 import com.keepuntil.sort.loop.itemFacts
+import com.keepuntil.sort.loop.itemReads
 import kotlinx.coroutines.tasks.await
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -81,7 +82,7 @@ class Backend {
 
     fun logItem(settings: Settings, shiftId: String, uid: String, step: Step.Decided): String {
         // The item as all its photos showed it (the name from the front, the date from the top).
-        val last = if (step.reads.isEmpty()) null else itemFacts(step.reads)
+        val last = if (step.reads.isEmpty()) null else itemFacts(itemReads(step))
         val override = settings.policy.overrides[last?.category ?: ""]
         val record = mapOf(
             "createdBy" to uid,

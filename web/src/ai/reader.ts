@@ -205,6 +205,11 @@ async function readOnce(
     if (mode === InferenceMode.ONLY_ON_DEVICE && source !== "on_device") {
       throw new Error("on-device only, but the read came back from the cloud; result discarded");
     }
+    // A read cut off at the output cap is a failed read, as it is on Android (the SDK throws
+    // there), never half a JSON answer passed on as a read.
+    if (String(result.response.candidates?.[0]?.finishReason ?? "") === "MAX_TOKENS") {
+      throw new Error("the read ran past its length cap and was cut off");
+    }
     const text = result.response.text();
     const read = toItemRead(text);
     const valid = isJson(text);

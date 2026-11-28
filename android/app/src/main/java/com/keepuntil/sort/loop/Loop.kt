@@ -75,14 +75,21 @@ fun printedName(brand: String, product: String): String {
     val p = product.trim()
     // Letters and digits only, so "Campbell's" and "CAMPBELL’S" count as the same brand.
     val plain = { x: String -> java.text.Normalizer.normalize(x.lowercase(java.util.Locale.ROOT), java.text.Normalizer.Form.NFD).replace(Regex("[^a-z0-9]"), "") }
-    val name = if (b.isNotEmpty() && plain(p).contains(plain(b))) p else listOf(b, p).filter { it.isNotEmpty() }.joinToString(" ")
+    // A brand with no Latin letters or digits ("농심") plains to "", which every name contains.
+    val name = if (b.isNotEmpty() && plain(b).isNotEmpty() && plain(p).contains(plain(b))) p else listOf(b, p).filter { it.isNotEmpty() }.joinToString(" ")
     if (b.isEmpty()) return name
     val words = name.split(Regex("\\s+")).toMutableList()
     val n = b.split(Regex("\\s+")).size
-    fun brandAt(i: Int) = i + n <= words.size && plain(words.subList(i, i + n).joinToString(" ")) == plain(b)
+    fun brandAt(i: Int) = plain(b).isNotEmpty() && i + n <= words.size && plain(words.subList(i, i + n).joinToString(" ")) == plain(b)
     while (words.size > n && brandAt(0) && brandAt(n)) repeat(n) { words.removeAt(0) }
     return words.joinToString(" ")
 }
+
+/**
+ * The reads that describe the item. A confirming read that disagreed is why the item was set
+ * aside, not a description of it (the same as itemReads in web/src/ai/loop.ts).
+ */
+fun itemReads(step: Step): List<ReadResult> = if (step.route.contains("second read (")) step.reads.dropLast(1) else step.reads
 
 /** What earlier photos showed, as one line for the next read's prompt. */
 fun seenSoFar(reads: List<ReadResult>): String? {

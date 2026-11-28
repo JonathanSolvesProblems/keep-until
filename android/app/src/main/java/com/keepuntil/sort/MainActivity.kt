@@ -12,7 +12,8 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.ImageProxy
-import androidx.camera.view.LifecycleCameraController
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.viewinterop.AndroidView
@@ -23,33 +24,50 @@ import com.keepuntil.sort.ui.SortViewModel
 
 class MainActivity : ComponentActivity() {
     private val vm: SortViewModel by viewModels()
-    private lateinit var camera: LifecycleCameraController
+
+    // The preview and the still are separate use cases, bound to this activity once the shift
+    // starts. The preview sits in a scrolling list: after an answer it scrolls out of view and its
+    // PreviewView is torn down. With a CameraController on that view, the teardown unbound the
+    // capture too, and the next Read item failed with "No camera picture" (code review,
+    // 2026-11-28). Now only the preview's surface comes and goes; the capture stays bound.
+    private val preview = Preview.Builder().build()
+    private val still = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build()
 
     private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) vm.startShift() else vm.cameraFailed()
+        if (granted) startShift() else vm.cameraFailed()
+    }
+
+    private fun startShift() {
+        val future = ProcessCameraProvider.getInstance(this)
+        future.addListener({
+            try {
+                val provider = future.get()
+                provider.unbindAll()
+                provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, still)
+            } catch (e: Exception) {
+                android.util.Log.w("KeepUntil", "camera bind failed", e)
+                vm.cameraFailed()
+            }
+        }, ContextCompat.getMainExecutor(this))
+        vm.startShift()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        camera = LifecycleCameraController(this).apply {
-            cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
-            setEnabledUseCases(LifecycleCameraController.IMAGE_CAPTURE)
-            imageCaptureMode = ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
-        }
-        camera.bindToLifecycle(this)
-
         setContent {
             val state by vm.state.collectAsStateWithLifecycle()
             SortScreen(
                 state = state,
                 camera = { modifier ->
                     AndroidView(
-                        factory = { ctx -> PreviewView(ctx).apply { controller = camera; scaleType = PreviewView.ScaleType.FILL_CENTER } },
+                        factory = { ctx -> PreviewView(ctx).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } },
+                        update = { view -> preview.surfaceProvider = view.surfaceProvider },
+                        onRelease = { preview.surfaceProvider = null },
                         modifier = modifier,
                     )
                 },
                 onStart = {
-                    if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) vm.startShift()
+                    if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) startShift()
                     else askCamera.launch(Manifest.permission.CAMERA)
                 },
                 onRead = ::capture,
@@ -60,7 +78,7 @@ class MainActivity : ComponentActivity() {
 
     /** One still from the camera, upright, at the sizes the loop wants. */
     private fun capture() {
-        camera.takePicture(
+        still.takePicture(
             ContextCompat.getMainExecutor(this),
             object : ImageCapture.OnImageCapturedCallback() {
                 override fun onCaptureSuccess(image: ImageProxy) {

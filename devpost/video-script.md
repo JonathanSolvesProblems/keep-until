@@ -93,6 +93,15 @@ Longer cut, if there is room: `broll/handsfree-voice-long-2026-11-27-0854.mp4` i
 run with the voice (275 s, 13 spoken answers). Sped up 8x under the line about hands-free, it shows
 all 16 photos and the "104 checks on the laptop, 6 calls to the cloud" title at the end.
 
+## Pre-cut segments (2026-11-28)
+
+`tmp/cut/` (not committed) holds each shot cut, cropped and normalized to 1920x1080, 30 fps, with the
+app's sound: `s03-live-turn` (8 s), `s04-live-keep` (10 s), `s05-live-feta` (13 s), `s06a-live-can`
+(22 s), `s06b-sample-discard` (6 s, cropped below the address bar: the raw recording shows the tab
+strip, including a personal mail tab, and the taskbar), `s06c-discard-slide` (4 s), `s07a-android-keep`
+(8 s), `s07b-android-discard` (8 s), `s08-recall-slide` (5 s). Shot 9 (the sheet) and the narration
+are still to record.
+
 ## Rules for the cut
 
 - Every number on screen matches its results file (the claims check covers the page; check the video by eye).
