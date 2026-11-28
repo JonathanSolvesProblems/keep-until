@@ -25,6 +25,25 @@ function store(key: string, value?: string): string | null {
   }
 }
 
+function forgetSheet(): void {
+  try {
+    localStorage.removeItem("keepuntil.sheetId");
+    localStorage.removeItem("keepuntil.sheetOwner");
+  } catch {
+    // storage blocked: nothing was kept either
+  }
+}
+
+/** Why connecting failed, in the coordinator's words. The SDK's own code stays in the console. */
+export function connectFailure(e: unknown): string {
+  const code = (e as { code?: string })?.code ?? "";
+  if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" || code === "auth/user-cancelled")
+    return "Sign-in closed before it finished. Press Connect to try again, and pick the food bank's Google account.";
+  if (code === "auth/popup-blocked") return "Chrome blocked the Google sign-in window. Allow pop-ups for this site, then press Connect again.";
+  if (code === "auth/network-request-failed") return "No connection. Connect the sheet when the Wi-Fi is back; rows wait until then.";
+  return "Could not connect the sheet. Press Connect to try again.";
+}
+
 export function sheetUrl(): string | null {
   const id = store("sheetId");
   return id ? `https://docs.google.com/spreadsheets/d/${id}/edit` : null;
@@ -59,6 +78,9 @@ async function sheets(path: string, init: RequestInit): Promise<Response> {
 export async function connectSheet(foodBankName: string): Promise<{ url: string; uid: string }> {
   const provider = new GoogleAuthProvider();
   provider.addScope(SCOPE);
+  // Always ask which account: a laptop at a sort table is shared, and picking the wrong account
+  // once must be easy to undo by pressing Connect again.
+  provider.setCustomParameters({ prompt: "select_account" });
   let result: UserCredential;
   const user = auth.currentUser;
   try {
@@ -73,6 +95,10 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
   // Google access tokens last an hour; refresh a little early.
   token = { value: cred.accessToken, expires: Date.now() + 55 * 60 * 1000 };
 
+  // With Drive file access an account can open only the sheets it created, so a different account
+  // gets its own sheet rather than one it cannot write to.
+  const owner = store("sheetOwner");
+  if (owner && owner !== result.user.uid) forgetSheet();
   if (!store("sheetId")) {
     const created = await (
       await sheets("", {
@@ -84,6 +110,7 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
       })
     ).json();
     store("sheetId", created.spreadsheetId);
+    store("sheetOwner", result.user.uid);
     await sheets(`/${created.spreadsheetId}/values/${encodeURIComponent(`'${TAB}'!A1`)}?valueInputOption=RAW`, {
       method: "PUT",
       body: JSON.stringify({ values: [HEADER] }),

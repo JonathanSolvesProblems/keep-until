@@ -4,7 +4,7 @@ import { browserHasOnDeviceModel, makeModel, makeTriageModel, setRateLimitListen
 import { afterRead, printedName, processItem, watchStep, WATCH_START, type LoopModels, type Step, type WatchState } from "./ai/loop";
 import { ensureSignedIn, loadSettings, type Settings } from "./firebase";
 import { logItem, startShift } from "./store";
-import { appendRow, connectSheet, pendingRows, sheetUrl } from "./sheet";
+import { appendRow, connectFailure, connectSheet, pendingRows, sheetUrl } from "./sheet";
 import { renderAnswer, renderRow, renderTally, spokenAnswer } from "./view";
 import { fixedLine, type Spoken } from "./voice";
 import { checkRecallsAtShiftStart, makeRecallModel, settle, type Found, type Notice } from "./recall";
@@ -354,7 +354,11 @@ function showSheetStatus(note = ""): void {
 
 sheetBtn.addEventListener("click", async () => {
   if (!settings) return;
+  const label = sheetBtn.innerHTML;
+  // Greyed out with no word said looked broken while the Google window was open.
   sheetBtn.disabled = true;
+  sheetBtn.textContent = "Signing in with Google…";
+  showSheetStatus("finish in the Google window");
   try {
     const { uid } = await connectSheet(settings.foodBankName);
     // Signing in with Google can change the user id when that Google account already had
@@ -366,7 +370,9 @@ sheetBtn.addEventListener("click", async () => {
     sheetBtn.innerHTML = 'Reconnect <span class="wide">the </span>sheet';
     showSheetStatus();
   } catch (e) {
-    showSheetStatus("could not connect: " + (e as Error).message);
+    console.error(e);
+    sheetBtn.innerHTML = label;
+    showSheetStatus(connectFailure(e));
   } finally {
     sheetBtn.disabled = false;
   }

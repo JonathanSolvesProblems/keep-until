@@ -9,6 +9,10 @@ vi.mock("firebase/auth", () => {
     addScope(s: string) {
       this.scopes.push(s);
     }
+    params: Record<string, string> = {};
+    setCustomParameters(p: Record<string, string>) {
+      this.params = p;
+    }
     static credentialFromResult() {
       return { accessToken: "fake-token" };
     }
@@ -93,5 +97,15 @@ describe("the food bank's sheet", () => {
     expect(pendingRows()).toBe(1);
     expect(await appendRow(["next"])).toBe(0);
     expect((calls[calls.length - 1].body as { values: string[][] }).values).toEqual([["kept"], ["next"]]);
+  });
+});
+
+describe("connecting the sheet says what went wrong in plain words", () => {
+  it("never shows the SDK's error code", async () => {
+    const { connectFailure } = await import("./sheet");
+    expect(connectFailure({ code: "auth/popup-closed-by-user", message: "Firebase: Error (auth/popup-closed-by-user)." })).toMatch(/^Sign-in closed before it finished/);
+    expect(connectFailure({ code: "auth/popup-blocked" })).toMatch(/Allow pop-ups/);
+    expect(connectFailure({ code: "auth/network-request-failed" })).toMatch(/^No connection/);
+    expect(connectFailure(new Error("boom"))).toBe("Could not connect the sheet. Press Connect to try again.");
   });
 });
