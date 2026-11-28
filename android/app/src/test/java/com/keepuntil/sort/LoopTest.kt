@@ -239,6 +239,14 @@ class LoopTest {
     }
 
     @Test
+    fun `never takes a name from the phone's own check`() {
+        val (item, _) = toItemRead(top, chart)
+        val check = item.copy(product = "empty", dateText = "", why = "triage: package yes, date in view yes, fridge no")
+        val facts = itemFacts(listOf(ReadResult(check, "on_device", 1, "only_on_device", true), ReadResult(item, "in_cloud", 1, "only_in_cloud", true)))
+        assertEquals("", facts.product)
+    }
+
+    @Test
     fun `turns a malformed answer into a set-aside, never a guess`() {
         val (item, valid) = toItemRead("On-device model is not available, echoing input", chart)
         assertEquals(false, valid)

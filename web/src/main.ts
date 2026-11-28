@@ -828,7 +828,9 @@ async function watchLoop(run: number): Promise<void> {
     if (next === "clear") {
       showWatching(`Watching on this laptop. Hold up the next item. ${tally}`);
     } else if (next === "next") {
-      showWatching(`Done. Put it down for the next item. ${tally}`);
+      // "Put it down" alone left the next item waiting on the first live run: the laptop needs to
+      // see the table clear before it reads a new item.
+      showWatching(`Done. Take it out of view, then hold up the next item. ${tally}`);
     } else if (next === "again") {
       showWatching(`Hold it steady, date toward the camera. ${tally}`);
     } else if (next === "turn") {
@@ -1054,7 +1056,7 @@ if (new URLSearchParams(location.search).has("replay")) {
     const words: Record<string, string> = {
       clear: "Watching on this laptop. Hold up the next item.",
       turn: "Turn it so the date faces the camera. Nothing sent yet.",
-      next: "Done. Put it down for the next item.",
+      next: "Done. Take it out of view, then hold up the next item.",
       read: "Date in view. Reading it in the cloud.",
     };
     let c = 0;

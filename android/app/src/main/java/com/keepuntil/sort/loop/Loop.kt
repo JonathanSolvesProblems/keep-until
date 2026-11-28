@@ -48,7 +48,9 @@ private val WORSE_THAN_NONE = setOf("dent", "bulge", "rust", "leak", "open")
 fun itemFacts(reads: List<ReadResult>): ItemRead {
     val last = reads.last().read
     fun latest(has: (ItemRead) -> Boolean): ItemRead? = reads.asReversed().firstOrNull { has(it.read) }?.read
-    val named = latest { it.product.isNotEmpty() || it.brand.isNotEmpty() }
+    // The phone's own check names what it sees in a word or two (on the web's first live run it
+    // named a can "empty", 2026-11-28). A name comes from a full read, or the chart row names it.
+    val named = latest { !it.why.startsWith("triage:") && (it.product.isNotEmpty() || it.brand.isNotEmpty()) }
     val rowed = latest { it.category != "unclear" }
     val dated = latest { it.dateText.isNotEmpty() }
     val damaged = latest { it.damage in WORSE_THAN_NONE }

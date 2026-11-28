@@ -125,6 +125,9 @@ export function afterRead(s: WatchState, step: Step | null, laptopOnly = false):
 
 const WORSE_THAN_NONE = new Set(["dent", "bulge", "rust", "leak", "open"]);
 
+/** A read made by the laptop's own check (triage), not a full read of the label. */
+const isTriage = (r: ItemRead) => r.why.startsWith("triage:");
+
 /**
  * One item is often two photos: the front shows the name and no date, the top shows the date
  * and no name. This is the item as all its photos together show it: for each fact, the latest
@@ -133,7 +136,10 @@ const WORSE_THAN_NONE = new Set(["dent", "bulge", "rust", "leak", "open"]);
 export function itemFacts(reads: ReadResult[]): ItemRead {
   const last = reads[reads.length - 1].read;
   const latest = (has: (r: ItemRead) => boolean) => [...reads].reverse().find((r) => has(r.read))?.read;
-  const named = latest((r) => Boolean(r.product || r.brand));
+  // The laptop's own check names what it sees in a word or two, and on the first live run it
+  // named a can "empty" and the feta "orange slice" (2026-11-28). A name comes from a full read,
+  // or the chart row names the item.
+  const named = latest((r) => !isTriage(r) && Boolean(r.product || r.brand));
   const rowed = latest((r) => r.category !== "unclear");
   const dated = latest((r) => Boolean(r.date_text));
   const damaged = latest((r) => WORSE_THAN_NONE.has(r.damage));

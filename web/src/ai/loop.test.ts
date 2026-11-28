@@ -250,6 +250,17 @@ describe("one item, two photos (front for the name, top for the date)", () => {
     expect(f.product).toBe("");
   });
 
+  it("never takes a name from the laptop's own check (it named a can 'empty' on the first live run)", async () => {
+    const { itemFacts } = await import("./loop");
+    const check = { ...JSON.parse(top), product: "empty", date_text: "", why: "triage: package yes, date in view yes, fridge no" };
+    const f = itemFacts([
+      { read: check, source: "on_device", ms: 1, mode: "only_on_device", valid: true },
+      { read: { ...JSON.parse(top), category: "canned_fruit_veg" }, source: "in_cloud", ms: 1, mode: "only_in_cloud", valid: true },
+    ]);
+    expect(f.product).toBe("");
+    expect(f.category).toBe("canned_fruit_veg");
+  });
+
   it("gives up on a laptop check that stalls and reads in the cloud", async () => {
     const stall = { calls: 0, generateContent: () => new Promise(() => {}) } as unknown as GenerativeModel;
     const { m, c } = models([], [{ text: read({}), source: "in_cloud" }]);
