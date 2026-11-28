@@ -45,3 +45,6 @@ broll/
 
 __pycache__/
 web/dev-offca/
+
+# Rendered videos, thumbnails and the Short (not committed)
+out/

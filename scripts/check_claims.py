@@ -11,7 +11,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DOCS = ["README.md", "android/README.md", "devpost/gallery/captions.md", "devpost/submission.md"]
+DOCS = ["README.md", "android/README.md", "devpost/gallery/captions.md", "devpost/preview/captions.md", "devpost/submission.md"]
 
 
 def read(rel):

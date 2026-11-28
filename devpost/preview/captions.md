@@ -1,0 +1,49 @@
+# Preview images and captions, in upload order
+
+## 1-keep.png
+
+```
+Hands-free: the laptop saw the date face, the cloud read the stamp, and Food Banks Canada's chart said keep it until 2029.
+```
+
+## 2-problem.png
+
+```
+From a guest post on Food Banks Canada's blog, about households. A sort table makes the same call on every donated item.
+```
+
+## 3-live.png
+
+```
+Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. The broth carton: keep until 14 FEB 2029.
+```
+
+## 4-hands-free.png
+
+```
+8 items, 16 photos played to the camera: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right.
+```
+
+## 5-can.png
+
+```
+Live: the first read saw 2023 and would have binned a can good until 2029. The second read disagreed, so it went to the sort lead.
+```
+
+## 6-discard.png
+
+```
+On 100 outside photos the app discarded 32 items, each after two reads agreed. 0 were wrong by the volunteer-confirmed date.
+```
+
+## 7-android.png
+
+```
+Android has the same read loop and chart, matching the web on 2,580 decisions. My Galaxy S24 has no Nano, so it reads in the cloud.
+```
+
+## 8-sheet.png
+
+```
+Each item becomes a row in the food bank's own Google Sheet, and every morning kept items are checked against new food recalls.
+```

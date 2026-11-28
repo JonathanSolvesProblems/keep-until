@@ -99,6 +99,9 @@ R = recall()
 GATE = gate()
 H = handsfree()
 HL = handsfree_long()
+# The first live run with real items (results/handsfree-live-2026-11-28.md).
+LIVE = dict(zip(("looks", "frames"), re.search(r"(\d+) checks on the laptop, (\d+) frames sent to the cloud",
+                                               read("results/handsfree-live-2026-11-28.md")).groups()))
 
 
 def discard_check():
@@ -332,10 +335,38 @@ SLIDES = [
 </table>""",
         "caption": "The chart, the stamp format, the recalls and the quote are all published sources. Every score comes from a results file in the repo.",
     },
+    {
+        "name": "live",
+        "headline": "Live: a real carton, the laptop's webcam, hands-free",
+        "badge": "results/handsfree-live-2026-11-28.md, on the live site",
+        "body": f'<img class="cap" src="{img("live-keep.png")}" style="width:930px"><div class="note">The front: "turn it", from the laptop alone. The top: <code>2027 FE 14</code>, read in the cloud. Gemini Nano checked {LIVE['looks']} frames and sent {LIVE['frames']}.</div>',
+        "caption": f"Live, real items: Gemini Nano checked {LIVE['looks']} frames and sent {LIVE['frames']} to the cloud. The broth carton: keep until 14 FEB 2029.",
+    },
+    {
+        "name": "can",
+        "headline": "One read would have binned a can good until 2029",
+        "badge": "Live run, 2026-11-28; the can's stamp checked by hand",
+        "body": f'<img class="cap" src="{img("can-reason.png")}" style="width:930px"><div class="note">First read: 2023, a discard by the chart. A second, independent read: 2029. They disagree, so a person checks it before anything is binned.</div>',
+        "caption": "Live: the first read saw 2023 and would have binned a can good until 2029. The second read disagreed, so it went to the sort lead.",
+    },
+    {
+        "name": "sheet",
+        "headline": "Every item lands in the food bank's own sheet",
+        "badge": "The coordinator's Google Sheet (Drive file access only), and a Cloud Function every morning",
+        "body": f'<div class="stack" style="width:100%"><img class="cap wide" src="{img("sheet-rows.png")}"><img class="cap wide" src="{img("recall-banner.png")}" style="margin-top:26px"><p class="under">Each item becomes a row as it is read. Every morning a Cloud Function checks what was kept against new Government of Canada food recalls.</p></div>',
+        "caption": "Each item becomes a row in the food bank's own Google Sheet, and every morning kept items are checked against new food recalls.",
+    },
 ]
 
 # Upload order: the hero, then the on-device moment, then the story.
 ORDER = ["keep", "hands-free", "refusal", "discard", "problem", "two-photos", "hybrid", "dates", "built", "aside", "recall", "android", "honesty", "limits", "sources"]
+# The submission's preview: at most eight, in the demo video's order.
+PREVIEW = ["keep", "problem", "live", "hands-free", "can", "discard", "android", "sheet"]
+PREV = ROOT / "devpost" / "preview"
+PREV.mkdir(exist_ok=True)
+for old in PREV.glob("*.png"):
+    old.unlink()
+BY_NAME = {s["name"]: s for s in SLIDES}
 SLIDES = sorted([s for s in SLIDES if s["name"] in ORDER], key=lambda s: ORDER.index(s["name"]))
 for old in OUT.glob("[0-9][0-9]-*.png"):
     old.unlink()
@@ -425,6 +456,20 @@ with sync_playwright() as p:
         f.unlink()
         caps.append(f"## {i:02d}-{s['name']}.png\n\n```\n{s['caption']}\n```\n")
         print(f"ok {out.name} caption {len(s['caption'])} chars")
+    prev_caps = []
+    for i, name in enumerate(PREVIEW, 1):
+        s = BY_NAME[name]
+        assert len(s["caption"]) <= 140, f"caption over 140 for {name}: {len(s['caption'])}"
+        f = PREV / f"_{name}.html"
+        f.write_text(page(s), encoding="utf-8")
+        pg.goto(f.as_uri())
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(300)
+        pg.screenshot(path=str(PREV / f"{i}-{name}.png"))
+        f.unlink()
+        prev_caps.append(f"## {i}-{name}.png\n\n```\n{s['caption']}\n```\n")
+        print(f"ok preview {i}-{name}.png caption {len(s['caption'])} chars")
+    (PREV / "captions.md").write_text("# Preview images and captions, in upload order\n\n" + "\n".join(prev_caps), encoding="utf-8")
     # Written before the browser closes: on a busy laptop the close has hung.
     (OUT / "captions.md").write_text("# Gallery captions, in upload order\n\n" + "\n".join(caps), encoding="utf-8")
     b.close()

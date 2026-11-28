@@ -22,6 +22,17 @@ recorded run in any browser, with no on-device model, open `?replay=1`.
 photo**: it reads a real carton from my pantry the same way, front first, then the top, then a
 yogurt lid, then a jar of peanut butter dated 2021 that the chart says to discard.
 
+## In pictures
+
+In the order of the demo video. Every number in them is read from a file in `results/`.
+
+| | |
+|---|---|
+| ![The hero answer: Keep until 14 FEB 2029](devpost/preview/1-keep.png) Hands-free: the laptop saw the date face, the cloud read the stamp, and the chart said keep it until 2029. | ![The problem](devpost/preview/2-problem.png) From a guest post on Food Banks Canada's blog: people bin good food because of the date on it. |
+| ![Live, real items](devpost/preview/3-live.png) Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. | ![Hands-free, graded](devpost/preview/4-hands-free.png) 8 items, 16 photos: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right. |
+| ![The can](devpost/preview/5-can.png) Live: one read would have binned a can good until 2029. The second read disagreed. | ![32 discards, 0 wrong](devpost/preview/6-discard.png) On 100 outside photos: 32 discards, each after two reads agreed, 0 wrong. |
+| ![Android](devpost/preview/7-android.png) The same read loop and chart on Android, on a Galaxy S24. | ![The food bank's own sheet](devpost/preview/8-sheet.png) Each item becomes a row in the food bank's own Google Sheet; recalls are checked every morning. |
+
 ## How to run it
 
 You need Node.js 20 or newer. For on-device reads, desktop Chrome with these turned on in
