@@ -109,7 +109,9 @@ fun answerOf(step: Step): Answer = when (step) {
             // Only the date itself is re-printed: a lot code on the same line is not.
             val raw = STAMP_PREFIX.replaceFirst(read.read.dateText, "")
             code = (STAMP_DATE.find(raw)?.value ?: raw).uppercase(Locale.ROOT)
-            plain = "$kind ${longDate(exact.iso)}"
+            // Kept although the printed date has passed: the food the chart saves from the bin.
+            val past = if (step.verdict.decision == "KEEP" && step.verdict.pastPrintedDate) ", already past" else ""
+            plain = "$kind ${longDate(exact.iso)}$past"
         }
         when (step.verdict.decision) {
             "KEEP" -> Answer(Kind.KEEP, "Keep", until = step.verdict.keepUntil, reason = reason, source = source, stampCode = code, stampPlain = plain)
@@ -130,8 +132,10 @@ fun readBy(step: Step, phoneHasModel: Boolean): String {
     if (reads.isEmpty()) return ""
     val device = reads.any { it.source == "on_device" }
     val cloudReads = reads.count { it.source == "in_cloud" }
+    // "Twice" counts the cloud reads that found a date: a front with no date on it is not a second read.
+    val datedReads = reads.count { it.source == "in_cloud" && it.read.dateText.isNotEmpty() }
     val seconds = String.format(Locale.ROOT, "%.1f s", reads.sumOf { it.ms } / 1000.0)
-    val where = if (cloudReads > 1) "read twice in the cloud" else "read in the cloud"
+    val where = if ((if (datedReads > 0) datedReads else cloudReads) > 1) "read twice in the cloud" else "read in the cloud"
     return when {
         device && cloudReads > 0 -> "Checked on this phone, date $where in $seconds"
         device -> "Checked on this phone in $seconds, nothing sent to the cloud"

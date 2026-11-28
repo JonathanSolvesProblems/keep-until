@@ -67,6 +67,11 @@ describe("spokenAnswer: the answer said aloud says only what the screen shows", 
     } as unknown as Step;
     expect(viewOf(step).stamp).toEqual({ code: "2023 12 13", plain: "Best before 13 December 2023" });
   });
+  it("says when a kept item's printed date has already passed", () => {
+    const past = verdict({ decision: "KEEP", keepUntil: "2027-02-14", pastPrintedDate: true });
+    expect(viewOf(past).stamp?.plain).toBe("Best before 14 February 2027, already past");
+    expect(viewOf(verdict({ decision: "KEEP", keepUntil: "2029-02-14" })).stamp?.plain).toBe("Best before 14 February 2027");
+  });
   it("asks for the item to be turned, and stays silent over an empty table", () => {
     expect(spokenAnswer({ kind: "need_date_photo", reads: [], route: "" })?.words).toBe("Turn it, so the date faces the camera.");
     expect(spokenAnswer({ kind: "need_date_photo", want: "name", reads: [], route: "" })?.key).toBe("turn-name");
@@ -82,6 +87,10 @@ describe("the read-by badge says only what happened", () => {
   it("says 'date read' only when the cloud read a date", () => {
     expect(readBy([r("on_device", "triage: x"), r("in_cloud", "", "2027 FE 14")]).rest).toBe(", date read in the cloud");
     expect(readBy([r("on_device", "triage: x"), r("in_cloud", "yogurt")]).rest).toBe(", read in the cloud");
+  });
+  it("says 'twice' only when two cloud reads found a date (the broth's front had none, 2026-11-28)", () => {
+    expect(readBy([r("on_device", "triage: x"), r("in_cloud", "front"), r("in_cloud", "", "2027 FE 14")]).rest).toBe(", date read in the cloud");
+    expect(readBy([r("on_device", "triage: x"), r("in_cloud", "", "2023 12 13"), r("in_cloud", "", "OC 2029FYPY 0319 12 13")]).rest).toBe(", date read twice in the cloud");
   });
   it("never tells a hands-free volunteer to press a button", () => {
     const turn = { kind: "need_date_photo", reads: [], route: "" } as never;

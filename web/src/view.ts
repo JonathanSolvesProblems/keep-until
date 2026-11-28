@@ -49,10 +49,12 @@ export function readBy(reads: ReadResult[], route = ""): { lead: string; rest: s
   const cloud = reads.some((r) => r.source === "in_cloud");
   const seconds = (reads.reduce((s, r) => s + r.ms, 0) / 1000).toFixed(1) + " s";
   const cloudReads = reads.filter((r) => r.source === "in_cloud").length;
-  const where = cloudReads > 1 ? "read twice in the cloud" : "read in the cloud";
   // "date read" only when a cloud read did read a date: a yogurt set aside for the fridge was read
-  // in the cloud, and no date came into it.
-  const dated = reads.some((r) => r.source === "in_cloud" && r.read.date_text);
+  // in the cloud, and no date came into it. "Twice" counts the reads that found a date: a carton's
+  // front sent to the cloud with no date on it is not a second read of the date.
+  const datedReads = reads.filter((r) => r.source === "in_cloud" && r.read.date_text).length;
+  const dated = datedReads > 0;
+  const where = (dated ? datedReads : cloudReads) > 1 ? "read twice in the cloud" : "read in the cloud";
   if (device && cloud) return { lead: "Checked on this laptop", rest: `, ${dated ? "date " : ""}${where}`, icons: ["laptop", "cloud"], seconds };
   // The laptop's own check settled it ("turn it", "nothing in view"): say that nothing was sent.
   if (device && reads.every((r) => r.read.why.startsWith("triage:"))) return { lead: "Checked on this laptop", rest: ", nothing sent to the cloud", icons: ["laptop"], seconds };
@@ -130,7 +132,9 @@ function stampOf(step: Step): View["stamp"] {
   // Only the date itself is re-printed: a lot code on the same line ("2027 FE 14 02146") is not.
   const raw = read.read.date_text.replace(/^(BB\/MA|BEST BEFORE|MEILLEUR AVANT|EXP)\s*/i, "");
   const code = raw.match(/\d{2,4}\s?[A-Z]{2}\s?\d{1,2}(?!\d)/i)?.[0] ?? raw;
-  return { code: code.toUpperCase(), plain: `${kind} ${longDate(step.parsed.iso)}` };
+  // Kept although the printed date has passed: the food the chart saves from the bin, said plainly.
+  const past = step.verdict.decision === "KEEP" && step.verdict.pastPrintedDate ? ", already past" : "";
+  return { code: code.toUpperCase(), plain: `${kind} ${longDate(step.parsed.iso)}${past}` };
 }
 
 /** `handsFree`: nobody presses anything, so the answer never says to press Read item. */
