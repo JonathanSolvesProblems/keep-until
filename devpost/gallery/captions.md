@@ -9,7 +9,7 @@ Hands-free: the laptop saw the date face, the cloud read the stamp, and Food Ban
 ## 02-hands-free.png
 
 ```
-8 items, 16 photos played to the camera: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right.
+8 items, 16 photos played in the camera's place: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right.
 ```
 
 ## 03-refusal.png
@@ -27,7 +27,7 @@ One cloud read took a 2027 stamp for May 2026 and said discard. Now nothing is b
 ## 05-problem.png
 
 ```
-A Food Banks Canada guest blog: people throw food out at its best-before date. Its own chart, page 8: canned soups keep 2 years past it.
+Food Banks Canada's blog: people bin food at its best-before date. Food Banks Canada's chart, page 8: canned soups keep 2 years past it.
 ```
 
 ## 06-two-photos.png

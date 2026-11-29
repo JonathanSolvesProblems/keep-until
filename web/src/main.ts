@@ -825,7 +825,7 @@ async function watchLoop(run: number): Promise<void> {
       continue;
     }
     slowChecks = 0;
-    const tally = `${watchCounts.looks} checks on this laptop, ${watchCounts.cloudReads} sent to the cloud`;
+    const tally = `${watchCounts.looks} check${watchCounts.looks === 1 ? "" : "s"} on this laptop, ${watchCounts.cloudReads} sent to the cloud`;
     const { next, state } = watchStep(tr.triage, watch, moved(sig, lastReadSig));
     watch = state;
     if (!watch.pending) pendingTurn = null; // the table cleared: the next item is a new item

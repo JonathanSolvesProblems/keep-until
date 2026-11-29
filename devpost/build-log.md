@@ -75,7 +75,7 @@ marked as such and never feed `results/`.
   pass: with no `LanguageModel` in the browser the SDK builds no on-device adapter and sends
   every request to the cloud whatever the mode. On-device-only reads are now refused in code
   before any request in such a browser, and the page says to open Chrome. The same run was a
-  repeatability test: one Chipits photo read as "turn it", "26MR14" (a wrong DISCARD) and
+  repeatability test: one Chipits photo read as "turn it", "26MA14" (a wrong DISCARD) and
   "BB/MA 2027 MA 17" across three cloud passes. A DISCARD now needs a second read that finds
   the same date, otherwise the item goes to a person. The grader now counts a logged item only
   when its date is right.

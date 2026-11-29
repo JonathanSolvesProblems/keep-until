@@ -9,13 +9,13 @@ Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. The br
 ## 2-problem.png
 
 ```
-A Food Banks Canada guest blog: people throw food out at its best-before date. Its own chart, page 8: canned soups keep 2 years past it.
+Food Banks Canada's blog: people bin food at its best-before date. Food Banks Canada's chart, page 8: canned soups keep 2 years past it.
 ```
 
 ## 3-hands-free.png
 
 ```
-8 items, 16 photos played to the camera: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right.
+8 items, 16 photos played in the camera's place: 100 checks on the laptop, 6 calls to the cloud, 6 of 7 graded items right.
 ```
 
 ## 4-can.png

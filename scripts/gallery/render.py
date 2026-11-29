@@ -190,7 +190,7 @@ SLIDES = [
         '<p class="small-note">Brita Ball, PhD, on Food Banks Canada&rsquo;s blog, May 2019, writing about households.</p></div>'
         f'<div class="stack" style="flex:1"><img class="cap" src="{img("fbc-chart-p8.png")}" style="width:100%">'
         '<p class="small-note" style="max-width:none">Food Banks Canada&rsquo;s own chart, page 8: canned soups keep 2 years past best before. A sort table makes this call on every donated item.</p></div>',
-        "caption": "A Food Banks Canada guest blog: people throw food out at its best-before date. Its own chart, page 8: canned soups keep 2 years past it.",
+        "caption": "Food Banks Canada's blog: people bin food at its best-before date. Food Banks Canada's chart, page 8: canned soups keep 2 years past it.",
     },
     {
         "name": "two-photos",
@@ -280,7 +280,7 @@ SLIDES = [
         "headline": f"Hands-free, 8 items: {HL['looks']} checks on the laptop, {HL['calls']} calls to the cloud",
         "badge": "results/handsfree-long-2026-11-26.md, real Gemini Nano in Chrome; expected answers registered first",
         "body": long_timeline_html(),
-        "caption": f"8 items, 16 photos played to the camera: {HL['looks']} checks on the laptop, {HL['calls']} calls to the cloud, {HL['items']} graded items right.",
+        "caption": f"8 items, 16 photos played in the camera's place: {HL['looks']} checks on the laptop, {HL['calls']} calls to the cloud, {HL['items']} graded items right.",
     },
     {
         "name": "offline",
@@ -354,14 +354,14 @@ SLIDES = [
         "name": "live",
         "headline": "Live: best before 2027, kept until 2029",
         "badge": "results/handsfree-live-2026-11-28.md, on the live site",
-        "body": f'<img class="cap" src="{img("live-keep.png")}" style="width:930px"><div class="note">The front: "turn it", from the laptop alone. The top: <code>2027 FE 14</code>, read in the cloud. Gemini Nano checked {LIVE['looks']} frames and sent {LIVE['frames']}.</div>',
+        "body": f'<div class="stack" style="width:100%"><img class="cap wide" src="{img("live-keep-top.png")}"><p class="under" style="max-width:none">The front: &ldquo;turn it&rdquo;, from the laptop alone. The top: <code>2027 FE 14</code>, read in the cloud. Over the run, Gemini Nano checked {LIVE['looks']} frames on the laptop and sent {LIVE['frames']}.</p></div>',
         "caption": f"Live, real items: Gemini Nano checked {LIVE['looks']} frames and sent {LIVE['frames']} to the cloud. The broth carton: keep until 14 FEB 2029.",
     },
     {
         "name": "can",
         "headline": "One read would have binned a can good until 2029",
         "badge": "Live run, 2026-11-28; the can's stamp checked by hand",
-        "body": f'<img class="cap" src="{img("can-reason.png")}" style="width:930px"><div class="note">First read: 2023, a discard by the chart. A second, independent read copied the stamp shown here: 2029. They disagree, so a person checks it before anything is binned.</div>',
+        "body": f'<img class="cap" src="{img("can-reason.png")}" style="width:930px"><div class="note">First read: 2023, a discard by the chart (the date under the stamp). A second, independent read copied the stamp shown: 2029. They disagree, so a person checks it before anything is binned.</div>',
         "caption": "Live: the first read saw 2023 and would have binned a can good until 2029. The second read disagreed, so it went to the sort lead.",
     },
     {

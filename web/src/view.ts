@@ -87,9 +87,11 @@ export function plainReason(text: string): { reason: string; source?: string } {
     .replace(/^no chart category$/i, "No row of the chart fits what the photos show")
     .replace(/(\d{4}-\d{2}-\d{2})/g, (iso) => longDate(iso));
   const keep = t.match(/^(.*?): (\d+ (?:months|days)) past best before$/);
-  if (keep) t = `${keep[1]} keep ${keep[2]} past best before.`;
+  // "the chart allows" reads right for any row: "Natural peanut butter ... keep 2 months" did not
+  // (a proofread, 2026-11-28).
+  if (keep) t = `${keep[1]}: the chart allows ${keep[2]} past best before.`;
   const over = t.match(/^(.*?): more than (\d+ (?:months|days)) past best before$/);
-  if (over) t = `${over[1]} keep ${over[2]} past best before, and this one is older than that.`;
+  if (over) t = `${over[1]}: the chart allows ${over[2]} past best before, and this one is older than that.`;
   if (/^expiry-dated product, good until/i.test(t)) t = "Good until its expiry date. Formula and meal replacements never go out after it.";
   if (/^expiry-dated product past its date/i.test(t)) t = "Past its expiry date. Formula and meal replacements never go out after it.";
   t = t.replace(/(?<!\d)1 (month|day)s\b/g, "1 $1");

@@ -64,8 +64,9 @@ fun plainReason(text: String): Reason {
         .replaceFirst(Regex("date \"[^\"]*\" does not parse \\([^)]*\\)", RegexOption.IGNORE_CASE), "the date stamp could not be read clearly")
         .replaceFirst(Regex("^no readable date, so the chart cannot be applied$", RegexOption.IGNORE_CASE), "No date could be read, so the chart cannot be applied")
     t = ISO.replace(t) { longDate(it.value) }
-    KEEPS.find(t)?.let { t = "${it.groupValues[1]} keep ${it.groupValues[2]} past best before." }
-    OLDER.find(t)?.let { t = "${it.groupValues[1]} keep ${it.groupValues[2]} past best before, and this one is older than that." }
+    // "the chart allows" reads right for any row, as on the web (a proofread, 2026-11-28).
+    KEEPS.find(t)?.let { t = "${it.groupValues[1]}: the chart allows ${it.groupValues[2]} past best before." }
+    OLDER.find(t)?.let { t = "${it.groupValues[1]}: the chart allows ${it.groupValues[2]} past best before, and this one is older than that." }
     if (t.startsWith("expiry-dated product, good until", ignoreCase = true)) t = "Good until its expiry date. Formula and meal replacements never go out after it."
     if (t.startsWith("expiry-dated product past its date", ignoreCase = true)) t = "Past its expiry date. Formula and meal replacements never go out after it."
     t = t.replace(Regex("(?<!\\d)1 (month|day)s\\b"), "1 $1")

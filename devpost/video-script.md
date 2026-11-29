@@ -70,14 +70,14 @@ Nothing has left the laptop. The top comes next. The date faces the camera, so t
 | 6a | "Nothing gets binned on one read. This can..." + the app's "Set aside for the lead." | LIVE: the can held bottom up; the answer panel shows the reason "two reads disagree on the date" | same file, 186 to 208 s (the voice at 206.0 s); pause on the reason text | recorded. The can's stamp says 2029 (checked by hand) |
 | 6b | "When two reads do agree..." + the app's "Discard..." | Screen: the peanut butter jar dated 2021, red Discard, "Two reads agreed on the date", chart page 12 | `broll/voice-sample-all-2026-11-27-0907.mp4`, 13 to 19 s (the voice is at 14.1 s) | recorded |
 | (spare) | | The 2026-11-27 runs of a clip of still photos, if a live shot does not cut well | `broll/handsfree-voice-1-2026-11-27-0844.mp4`: turn at 3.5 s, keep at 19 s, yogurt at 44.8 s | recorded |
+| 7 | "The same read runs on Android." | The Galaxy S24, new design: the carton top read (print head on Read item, then Keep until 14 FEB 2029 printing), then the 2021 jar read and discarded after two reads agreed, the tallies counting | `broll/android-s24-2026-11-27-2102.mp4` (portrait, 80 s, starts in the app; carton keep at about 24 to 30 s, jar read and discard at 65 to 72 s) | recorded 2026-11-27 21:02. The 0840 take is the old design, trimmed of the home screen; do not use it |
+| 8 | "Every morning..." | Slide 11 (recall table), then the shift-start recall line on the app's banner | `devpost/gallery/11-recall.png`; the banner is in every web recording ("Recall check: nothing to pull. 238 food recalls...") | ready |
+| 9 | "And each item lands..." | The food bank's Google Sheet, pushing in to the broth's row: Campbell's Chicken, 2027 FE 14, Best before, Keep, 2029-02-14. The planned app shot before it (`s09a`) is dropped: the webcam caught me looking away in every Keep frame | `tmp/cut/s09c-sheet-push.mp4` (7 s) | recorded 2026-11-28 |
 
 The live take skips: 36 to 86 s (the broth answered, next item waiting), 99 to 186 s (the feta shown a
 second time, then waiting), 208 to 297 s (Philadelphia and parmesan, both fridge; usable as a spare).
 Faces: the webcam shows Jonathan's face in parts of the live take; crop to the item or keep it, his
 choice.
-| 7 | "The same read runs on Android." | The Galaxy S24, new design: the carton top read (print head on Read item, then Keep until 14 FEB 2029 printing), then the 2021 jar read and discarded after two reads agreed, the tallies counting | `broll/android-s24-2026-11-27-2102.mp4` (portrait, 80 s, starts in the app; carton keep at about 24 to 30 s, jar read and discard at 65 to 72 s) | recorded 2026-11-27 21:02. The 0840 take is the old design, trimmed of the home screen; do not use it |
-| 8 | "Every morning..." | Slide 11 (recall table), then the shift-start recall line on the app's banner | `devpost/gallery/11-recall.png`; the banner is in every web recording ("Recall check: nothing to pull. 238 food recalls...") | ready |
-| 9 | "And each item lands..." | The food bank's Google Sheet, pushing in to the broth's row: Campbell's Chicken, 2027 FE 14, Best before, Keep, 2029-02-14. The planned app shot before it (`s09a`) is dropped: the webcam caught me looking away in every Keep frame | `tmp/cut/s09c-sheet-push.mp4` (7 s) | recorded 2026-11-28 |
 
 Longer cut, if there is room: `broll/handsfree-voice-long-2026-11-27-0854.mp4` is the full 8-item
 run with the voice (275 s, 13 spoken answers). Sped up 8x under the line about hands-free, it shows

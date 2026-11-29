@@ -38,6 +38,12 @@ https://github.com/JonathanSolvesProblems/keep-until
 [X]
 ```
 
+## Built with
+
+```
+firebase-ai-logic, gemini-nano, gemini, chrome-built-in-ai, firebase-app-check, recaptcha-enterprise, firebase-authentication, cloud-firestore, firebase-remote-config, firebase-performance-monitoring, cloud-functions-for-firebase, cloud-scheduler, firebase-crashlytics, firebase-hosting, google-sheets-api, typescript, vite, kotlin, jetpack-compose, camerax, android
+```
+
 ## Story
 
 ```markdown
@@ -67,9 +73,9 @@ A new project: the first commit is from November 14, 2026.
 
 - **Firebase AI Logic, a different mode for each job.** Watching the camera is `InferenceMode.ONLY_ON_DEVICE` (Gemini Nano through Chrome's Prompt API, with a JSON schema). Before each check the code confirms the browser has an on-device model, and it throws away any answer whose `inferenceSource` is not `on_device`. Reading the date is cloud only (`gemini-3.5-flash-lite`, minimal thinking, `responseJsonSchema`, at most 1,024 output tokens and 30 seconds). The recall check is `PREFER_IN_CLOUD`. Every answer records `inferenceSource`, and the screen says where each read happened and how long it took.
 - **I chose the split by measuring it.** My first design read everything on Nano. On real Gemini Nano that handled 4 of 15 photos. As a checker (is a package in view, is a date facing the camera) Nano was right on 10 of 15. So Nano checks and the cloud reads. On November 27, with Chrome's newer on-device model, I tried again to give Nano the whole job: reading alone it got 13 of 100 outside dates right (the cloud: 71) and sent 94 of the 100 items to the sort lead, repeating digits it could not make out (`12/07/2222`). Each of the 4 items it did discard was right, so the two-read rule held. Nano stays the watcher.
-- App Check (reCAPTCHA Enterprise on web, debug provider on Android), Authentication (anonymous for volunteers, Google with Drive file access for the coordinator's sheet), Firestore (offline persistence, append-only rules), Remote Config (the cloud model and each food bank's own policy over the chart), Performance Monitoring (a trace around every read, tagged on-device or cloud), Cloud Functions with Cloud Scheduler (the daily recall pull), Crashlytics on Android and Hosting.
+- App Check (reCAPTCHA Enterprise on web, debug provider on Android), Authentication (anonymous for volunteers, Google with Drive file access for the coordinator's sheet), Firestore (offline persistence, append-only rules), Remote Config (the cloud model and each food bank's own policy over the chart), Performance Monitoring (a trace around every read, tagged on-device or cloud), Cloud Functions with Cloud Scheduler (the daily recall pull), Crashlytics on Android, and Hosting.
 - **Android** (Kotlin, `firebase-ai` with `firebase-ai-ondevice`) has the same read loop and the same chart gate, with Read item under the thumb and no hands-free. The two gates agree on 294 date stamps and 2,580 chart decisions written by the TypeScript and replayed by a Kotlin test.
-- I built it with a coding agent and the Firebase agent skills (14, installed with `npx skills add firebase/agent-skills` and pinned in `skills-lock.json`); `firebase-ai-logic-basics` set the provisioning order on day two. Every decision and the measurement behind it is dated in `devpost/build-log.md`.
+- I built it with a coding agent and the Firebase agent skills (14, installed with `npx skills add firebase/agent-skills` and pinned in `skills-lock.json`); `firebase-ai-logic-basics` set the provisioning order on day two. Decisions through November 19 are dated in `devpost/build-log.md`; every later measurement has its own dated file in `results/`.
 - The voice is 124 short recordings made once with ElevenLabs and shipped with the app, so it cannot say a sentence that is not on the list. Only if a recording cannot play does Chrome's own voice say the same words.
 
 ## Results
