@@ -1,6 +1,6 @@
 # Recall control set, 2026-11-19
 
-Run: `results/recall-control-2026-11-19.json`, cloud model gemini-3.5-flash-lite, through Firebase AI Logic (PREFER_IN_CLOUD). Expected outcomes registered before the run in `shared/recall-control.json` (committed f301c0b).
+Run: `results/recall-control-2026-11-19.json`, cloud model gemini-3.5-flash-lite, through Firebase AI Logic (PREFER_IN_CLOUD). Expected outcomes registered before the run in `shared/recall-control.json` (committed e91727c).
 
 Each case is a real Government of Canada food recall notice (feed pulled 2026-11-14, copied verbatim) paired with an item a food bank could have kept under the same brand. Brand matching alone, the rule the daily function runs, proposes all eight.
 

@@ -1,6 +1,6 @@
 # Date reading on 100 outside photos, 2026-11-22
 
-The set: 100 photos of products sold in Canada whose expiry date an Open Food Facts volunteer confirmed (`shared/date-control-off-ca.json`, registered before the run in commit 4e076a2). Source: Open Food Facts Robotoff `expiration_date` insights with `annotation = 1`, filtered to Canada. Images by Open Food Facts contributors, CC BY-SA 4.0; they are fetched at run time and not stored in this repository.
+The set: 100 photos of products sold in Canada whose expiry date an Open Food Facts volunteer confirmed (`shared/date-control-off-ca.json`, registered before the run in commit 3fbfed2). Source: Open Food Facts Robotoff `expiration_date` insights with `annotation = 1`, filtered to Canada. Images by Open Food Facts contributors, CC BY-SA 4.0; they are fetched at run time and not stored in this repository.
 
 The run: the app's own batch reader (Testing tools, run saved photos), cloud only, because reading the date is the cloud model's job in the hybrid (Gemini Nano on the laptop only decides whether a date is in view). Graded by `scripts/grade_dates.py` with the rule registered with the set: the date the app reads must have the same numbers, in the same order, as the date the volunteer confirmed (separators ignored, 2023 equal to 23). Day and month order is not scored, so the app's keep or discard decision on these numeric dates is not part of the score.
 

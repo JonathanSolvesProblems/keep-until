@@ -34,7 +34,7 @@ lines = [
 totals = [0, 0, 0]
 for path in SETS:
     s = json.loads((ROOT / path).read_text(encoding="utf-8"))
-    title = "First set, registered 2026-11-19" if "2.json" not in path else "Second set, registered 2026-11-22 (commit 02cd1d2), harder: same brand and mostly the same kind of food"
+    title = "First set, registered 2026-11-19" if "2.json" not in path else "Second set, registered 2026-11-22 (commit d04b0fb), harder: same brand and mostly the same kind of food"
     lines += [f"## {title}", "", "| case | recall notice | kept item | expected | brand alone | brand + product word | Gemini | Gemini's reason |", "|---|---|---|---|---|---|---|---|"]
     m = k = b = 0
     for c in s["cases"]:

@@ -20,7 +20,7 @@ Two rules stand in for the model. **Brand alone** is what the daily function pro
 
 Gemini 8 of 8. Brand plus a product word 7 of 8. Brand alone 3 of 8.
 
-## Second set, registered 2026-11-22 (commit 02cd1d2), harder: same brand and mostly the same kind of food
+## Second set, registered 2026-11-22 (commit d04b0fb), harder: same brand and mostly the same kind of food
 
 | case | recall notice | kept item | expected | brand alone | brand + product word | Gemini | Gemini's reason |
 |---|---|---|---|---|---|---|---|

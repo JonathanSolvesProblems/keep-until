@@ -3,7 +3,7 @@
 The path a judge takes with no camera and no sign-in: the four sample photos read in turn (the broth
 carton's front, its top, a yogurt lid, a jar of peanut butter dated 2021). Run from
 `https://keep-until-hybrid.web.app/?sample=all` in my own Chrome (App Check refuses automated
-browsers), five times in a row, on the build deployed at `173d7e5`, after the cloud read was capped at
+browsers), five times in a row, on the build deployed at `51519d1`, after the cloud read was capped at
 1,024 output tokens and 30 seconds. The answers are read from the window title the page sets when the
 four are done.
 

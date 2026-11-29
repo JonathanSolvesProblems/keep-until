@@ -1,7 +1,7 @@
 # The public sample path on the deployed build: 2026-11-27
 
 `https://keep-until-hybrid.web.app/?sample=all` in my own Chrome, five times in a row, after the
-deploy of commit `24b3a98` (the fourth sample, a jar of peanut butter dated 2021, added). Each run reads
+deploy of commit `4ac2a43` (the fourth sample, a jar of peanut butter dated 2021, added). Each run reads
 the four sample photos in turn through the live models (the broth carton's front, its top, a yogurt
 lid, the peanut butter) and puts the four answers in the window title.
 

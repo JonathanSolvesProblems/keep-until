@@ -19,19 +19,6 @@
   "remoteconfig": {
     "template": "remoteconfig.template.json"
   },
-  "auth": {
-    "providers": {
-      "anonymous": true,
-      "googleSignIn": {
-        "oAuthBrandDisplayName": "Keep Until",
-        "supportEmail": "redacted@example.com",
-        "authorizedRedirectUris": [
-          "https://keep-until-hybrid.firebaseapp.com/__/auth/handler",
-          "http://localhost"
-        ]
-      }
-    }
-  },
   "functions": [
     {
       "source": "functions",

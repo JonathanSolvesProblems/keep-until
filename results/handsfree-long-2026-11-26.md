@@ -2,7 +2,7 @@
 
 The app at `http://localhost:5173/?clip=long` in my own Chrome 158 on my laptop, plugged in, on-device model available, cloud model `gemini-3.5-flash-lite`, recorded 2026-11-26T16:26:01Z. The clip (`web/public/testset/handsfree-clip-long.webm`, 243 s) plays all 16 photos of the pantry set in the camera's place, item by item, each face for 10 to 14 s, with a blank grey frame standing in for the empty table between items. Nobody touched the laptop.
 
-**Registered before the run.** The order, the seconds per face, the expected answer for each of the 8 items and the grading rule are in `shared/handsfree-control.json`, committed at 2026-11-26T15:30:44Z (commit `840d412`), before the clip was first played to the app. The photos and their hand labels are from 2026-11-15, made before any model run. `scripts/make_clip.py` builds the clip from that file and `scripts/grade_handsfree.py` grades a run against it.
+**Registered before the run.** The order, the seconds per face, the expected answer for each of the 8 items and the grading rule are in `shared/handsfree-control.json`, committed at 2026-11-26T15:30:44Z (commit `8a28453`), before the clip was first played to the app. The photos and their hand labels are from 2026-11-15, made before any model run. `scripts/make_clip.py` builds the clip from that file and `scripts/grade_handsfree.py` grades a run against it.
 
 ## Result
 

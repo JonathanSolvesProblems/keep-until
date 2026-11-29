@@ -1,7 +1,7 @@
 # Hands-free, 8 items and 16 photos, run again with the voice on: 2026-11-27
 
 The same registered test as `results/handsfree-long-2026-11-26.md`, run a second time: the same clip
-(`?clip=long`, built from `shared/handsfree-control.json`, committed before either run in `840d412`),
+(`?clip=long`, built from `shared/handsfree-control.json`, committed before either run in `8a28453`),
 graded by the same script against the same expected answers. My own Chrome on my laptop, plugged in,
 on-device model available, cloud model `gemini-3.5-flash-lite`, recorded 2026-11-27T13:58:59Z.
 Nobody touched the laptop after one click on a blank part of the page, which is what lets Chrome play

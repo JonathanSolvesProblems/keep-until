@@ -52,8 +52,9 @@ npm --prefix web run dev                  # http://localhost:5173
 ```
 
 The tests need nothing else. Reading items needs a Firebase project of your own in
-`web/.env.local`: register a web app, run `npx -y firebase-tools@latest init ailogic`, and set up
-App Check (a reCAPTCHA Enterprise key for `localhost` and a debug token). The Android app is in
+`web/.env.local`: register a web app, run `npx -y firebase-tools@latest init ailogic`, set up
+App Check (a reCAPTCHA Enterprise key for `localhost` and a debug token), and under
+Authentication turn on Anonymous sign-in (and Google, for the coordinator's sheet). The Android app is in
 [android/](android/README.md) (`./gradlew testDebugUnitTest assembleDebug`).
 
 To check the reads yourself, open **Testing tools** after **Start shift**: **Run comparison** reads
