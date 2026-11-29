@@ -38,6 +38,33 @@ https://github.com/JonathanSolvesProblems/keep-until
 https://www.youtube.com/watch?v=M_4EQgqf2nk
 ```
 
+## Organization name
+
+```
+N/A
+```
+
+## Start date (MM-DD-YY)
+
+```
+11-14-26
+```
+
+## How it meets the main technology requirement
+
+```
+Every model call in Keep Until goes through Firebase AI Logic, imported and called at runtime on both platforms, and hybrid inference does the main job. No other model API is called.
+
+Web (firebase/ai, set up in web/src/firebase.ts with getAI and the Gemini Developer API backend):
+- web/src/ai/reader.ts: the camera check is getGenerativeModel with InferenceMode.ONLY_ON_DEVICE (Gemini Nano in Chrome, with a JSON schema). The code reads each answer's inferenceSource and throws away any that is not on_device. The date read is ONLY_IN_CLOUD (gemini-3.5-flash-lite, responseJsonSchema).
+- web/src/recall.ts: the recall decision at shift start is PREFER_IN_CLOUD.
+- web/src/main.ts picks the mode for each job and falls back to the cloud when the browser has no on-device model, and the screen says where each read ran.
+
+Android (com.google.firebase.ai with firebase-ai-ondevice): android/app/src/main/java/com/keepuntil/sort/ai/PhoneReaders.kt builds the check with OnDeviceConfig(mode = InferenceMode.ONLY_ON_DEVICE), Gemini Nano through AICore, and the read with ONLY_IN_CLOUD.
+
+App Check protects every call (reCAPTCHA Enterprise on web, the debug provider on Android). The spoken answers are recordings shipped with the app, not a model call.
+```
+
 ## Built with
 
 ```
