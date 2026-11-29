@@ -41,7 +41,7 @@ https://www.youtube.com/watch?v=M_4EQgqf2nk
 ## Built with
 
 ```
-firebase-ai-logic, gemini-nano, gemini, chrome-built-in-ai, firebase-app-check, recaptcha-enterprise, firebase-authentication, cloud-firestore, firebase-remote-config, firebase-performance-monitoring, cloud-functions-for-firebase, cloud-scheduler, firebase-crashlytics, firebase-hosting, google-sheets-api, typescript, vite, kotlin, jetpack-compose, camerax, android
+firebase-ai-logic, gemini-nano, gemini, chrome-built-in-ai, firebase-app-check, recaptcha-enterprise, firebase-authentication, cloud-firestore, firebase-remote-config, firebase-performance-monitoring, cloud-functions-for-firebase, cloud-scheduler, firebase-crashlytics, firebase-hosting, google-sheets-api, typescript, vite, kotlin, jetpack-compose, camerax, android, node.js, python, github-actions, elevenlabs
 ```
 
 ## Story
