@@ -7,6 +7,14 @@
 `out/thumbs/thumbnail-demo.jpg`; upload text in `out/keep-until-demo.metadata.md`. A 53-second Short
 for the channel (not the submission): `out/keep-until-short.mp4`.**
 
+**What the final cut changed from the plan below.** The clause "and on a hundred outside photos none
+of its thirty-two discards was wrong" is cut from the narration in measured silence: 99 of those 100
+items were past keeping, so that zero proves little (`results/discard-check-2026-11-27.md`, "What it
+cannot show"). Under "Food Banks Canada's chart makes the call" the video shows the chart's own page 8,
+the CANNED FOODS column outlined (`tmp/video/chart_card.py`; the gallery's copy is
+`scripts/gallery/fbc_chart.py`). The sheet shot is the push into the broth's row only. After the last
+line, "What runs where, on Firebase" holds for 5 seconds with no narration, then the end card.
+
 Target 80 to 95 seconds (the rules allow 3 minutes). Narration recorded first (one take, plain
 voice), b-roll cut to it afterwards with the `demo-video` skill. Raw footage goes in `broll/`
 (gitignored). The last shot is the made thing landing where the food bank already works: the row
@@ -15,7 +23,7 @@ in its sheet.
 ## Narration
 
 ```
-A donated carton of broth. The top says 2027 FE 14. Is that a date? Is it past? At a food bank sort table a volunteer has a few seconds to decide, and good food gets thrown out because of the date on it. This is Keep Until. I hold the carton up to the laptop. Gemini Nano runs right on the laptop through Firebase AI Logic, sees there's no date on this side, and nothing leaves the laptop. I turn it. Now the date faces the camera, so just that one frame goes to Gemini in the cloud, which copies the stamp the way it's printed, and Food Banks Canada's chart makes the call. In this run the laptop checked a hundred and twenty-two frames and only sent nine to the cloud. Feta needs the fridge, so it goes to the sort lead. Nothing gets binned on one read. This can is good until 2029, but the first read saw 2023. A second read disagreed, so it goes to a person instead of the bin. When two reads do agree, it discards, and on a hundred outside photos none of its thirty-two discards was wrong. The same read runs on Android. Every morning a Firebase function checks what was kept against new food recalls. And every item lands as a row in the food bank's own sheet.
+A donated carton of broth. The top says 2027 FE 14. Is that a date? Is it past? At a food bank sort table a volunteer has a few seconds to decide, and good food gets thrown out because of the date on it. This is Keep Until. I hold the carton up to the laptop. Gemini Nano runs right on the laptop through Firebase AI Logic, sees there's no date on this side, and nothing leaves the laptop. I turn it. Now the date faces the camera, so just that one frame goes to Gemini in the cloud, which copies the stamp the way it's printed, and Food Banks Canada's chart makes the call. In this run the laptop checked a hundred and twenty-two frames and only sent nine to the cloud. Feta needs the fridge, so it goes to the sort lead. Nothing gets binned on one read. This can is good until 2029, but the first read saw 2023. A second read disagreed, so it goes to a person instead of the bin. When two reads do agree, it discards. [In the take: a clause about the 100 outside photos, cut; see above.] The same read runs on Android. Every morning a Firebase function checks what was kept against new food recalls. And every item lands as a row in the food bank's own sheet.
 ```
 
 About 210 words, read straight through in one take at a normal pace. The app's own spoken lines
@@ -60,7 +68,7 @@ Nothing has left the laptop. The top comes next. The date faces the camera, so t
 | 4 | "I turn it..." + the app's "Keep. Until February 2029." | LIVE: the carton top `2027 FE 14` in the webcam, "Date in view. Reading it in the cloud.", then Keep until 14 FEB 2029, chart page 8 | same file, 26 to 36 s (the voice at 32.2 s) | recorded |
 | 5 | "Feta needs the fridge..." | LIVE: the feta tub, Set aside, the app says why | same file, 86 to 99 s (the voice at 94.6 s) | recorded |
 | 6a | "Nothing gets binned on one read. This can..." + the app's "Set aside for the lead." | LIVE: the can held bottom up; the answer panel shows the reason "two reads disagree on the date" | same file, 186 to 208 s (the voice at 206.0 s); pause on the reason text | recorded. The can's stamp says 2029 (checked by hand) |
-| 6b | "When two reads do agree..." + the app's "Discard..." | Screen: the peanut butter jar dated 2021, red Discard, "Two reads agreed on the date", chart page 12; then slide 04 (32 discards, 0 wrong) | `broll/voice-sample-all-2026-11-27-0907.mp4`, 13 to 19 s (the voice is at 14.1 s); `devpost/gallery/04-discard.png` | recorded |
+| 6b | "When two reads do agree..." + the app's "Discard..." | Screen: the peanut butter jar dated 2021, red Discard, "Two reads agreed on the date", chart page 12 | `broll/voice-sample-all-2026-11-27-0907.mp4`, 13 to 19 s (the voice is at 14.1 s) | recorded |
 | (spare) | | The 2026-11-27 runs of a clip of still photos, if a live shot does not cut well | `broll/handsfree-voice-1-2026-11-27-0844.mp4`: turn at 3.5 s, keep at 19 s, yogurt at 44.8 s | recorded |
 
 The live take skips: 36 to 86 s (the broth answered, next item waiting), 99 to 186 s (the feta shown a
@@ -69,7 +77,7 @@ Faces: the webcam shows Jonathan's face in parts of the live take; crop to the i
 choice.
 | 7 | "The same read runs on Android." | The Galaxy S24, new design: the carton top read (print head on Read item, then Keep until 14 FEB 2029 printing), then the 2021 jar read and discarded after two reads agreed, the tallies counting | `broll/android-s24-2026-11-27-2102.mp4` (portrait, 80 s, starts in the app; carton keep at about 24 to 30 s, jar read and discard at 65 to 72 s) | recorded 2026-11-27 21:02. The 0840 take is the old design, trimmed of the home screen; do not use it |
 | 8 | "Every morning..." | Slide 11 (recall table), then the shift-start recall line on the app's banner | `devpost/gallery/11-recall.png`; the banner is in every web recording ("Recall check: nothing to pull. 238 food recalls...") | ready |
-| 9 | "And each item lands..." | LIVE: the broth read hands-free (Turn it, then Keep until 14 FEB 2029, "Row added" by the sheet link), then the food bank's Google Sheet with its rows: Campbell's Chicken, 2027 FE 14, Best before, Keep, 2029-02-14 | `tmp/cut/s09a-sheet-read.mp4` (43 s, cropped to the page), then `tmp/cut/s09b-sheet-rows.mp4` (7 s; zoom in on rows 1 to 3) | recorded 2026-11-28 |
+| 9 | "And each item lands..." | The food bank's Google Sheet, pushing in to the broth's row: Campbell's Chicken, 2027 FE 14, Best before, Keep, 2029-02-14. The planned app shot before it (`s09a`) is dropped: the webcam caught me looking away in every Keep frame | `tmp/cut/s09c-sheet-push.mp4` (7 s) | recorded 2026-11-28 |
 
 Longer cut, if there is room: `broll/handsfree-voice-long-2026-11-27-0854.mp4` is the full 8-item
 run with the voice (275 s, 13 spoken answers). Sped up 8x under the line about hands-free, it shows
