@@ -5,7 +5,7 @@ Final values only. One field per block.
 ## Project name
 
 ```
-Keep Until
+Keep Until | Hands-free best-before checks for food banks
 ```
 
 ## Tagline
