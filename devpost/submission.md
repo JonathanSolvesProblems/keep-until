@@ -65,6 +65,32 @@ Android (com.google.firebase.ai with firebase-ai-ondevice): android/app/src/main
 App Check protects every call (reCAPTCHA Enterprise on web, the debug provider on Android). The spoken answers are recordings shipped with the app, not a model call.
 ```
 
+## Working demo URL
+
+```
+https://keep-until-hybrid.web.app
+```
+
+## Testing instructions
+
+```
+No account, key or install is needed. Use desktop Chrome in a normal window (App Check refuses automated and headless browsers).
+
+1. Fastest check, any browser: open https://keep-until-hybrid.web.app/?sample=all. It reads the four sample photos in a row, in the cloud, and the answers appear on screen and in the tab title within about 10 to 30 seconds: "Turn it so the date faces the camera" (a broth carton's front, no date), "Keep until 14 FEB 2029" (its top, 2027 FE 14), "Set aside for the lead" (a yogurt, needs the fridge), "Discard" (peanut butter dated 2021, after two reads agree). You can also press Try a sample photo on the first screen, once per photo.
+
+2. Hands-free, recorded, any browser: https://keep-until-hybrid.web.app/?replay=1 replays a real run on Gemini Nano check by check, showing which checks stayed on the laptop and which went to the cloud.
+
+3. Hands-free on your own Gemini Nano: in chrome://flags turn on "Prompt API for Gemini Nano", "Prompt API for Gemini Nano with Multimodal Input" and "Gemma 4 for Built-in AI", then relaunch Chrome. Plug the laptop in (on battery hands-free switches itself off). Open the site, press Start shift, allow the camera, turn on Hands-free and hold a packaged food up to the webcam. It says "turn it" until the date faces the camera, then answers aloud. Gemini Nano's first start can take a few minutes; until it is ready, items are read in the cloud and the screen says so. With no item to hand, /?clip=1 plays a 70-second clip of real pantry photos in the camera's place on your Gemini Nano.
+
+Samples, clips and replays are never added to a food bank's log. The Android app (android/ in the repo) has the same read loop and chart; it is shown in the video, and building it needs your own Firebase project and App Check debug token, so the web app is the way to try it here.
+```
+
+## License URL
+
+```
+https://github.com/JonathanSolvesProblems/keep-until/blob/main/LICENSE
+```
+
 ## Built with
 
 ```
