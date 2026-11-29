@@ -47,8 +47,6 @@ firebase-ai-logic, gemini-nano, gemini, chrome-built-in-ai, firebase-app-check, 
 ## Story
 
 ```markdown
-**Try it, no install:** https://keep-until-hybrid.web.app. Press **Try a sample photo** four times (a carton that has to be turned, its top, a yogurt, a jar of peanut butter dated 2021), or **Watch a hands-free run**.
-
 ## A carton at the sort table
 
 A volunteer at a food bank sort table picks up a donated carton of broth. The top says `2027 FE 14`. Is that a date? Is it past?
@@ -70,6 +68,8 @@ That frame goes to Gemini, which copies the stamp as printed (Canadian stamps pu
 - Every morning a Cloud Function pulls the Government of Canada recall feed and lists kept items that share a brand with a food recall. At the next shift start Gemini decides each one: pull it, check the lot code, or no match.
 
 Without Gemini Nano (another browser, or the Android app on a phone that can't run it) the volunteer presses **Read item**, every read goes to the cloud, and the screen says so.
+
+No item or webcam to hand? On the live site, press **Try a sample photo** four times (a carton that has to be turned, its top, a yogurt, a jar of peanut butter dated 2021), or **Watch a hands-free run**.
 
 ## Live, with real items
 
