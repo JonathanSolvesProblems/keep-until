@@ -1,5 +1,5 @@
 {
-  "ran": "2026-11-29T05:44:27+00:00",
+  "ran": "2026-11-29T15:18:44+00:00",
   "results": [
     {
       "check": "live site serves the current build",
@@ -14,7 +14,7 @@
     {
       "check": "recall feed up, control notices still published",
       "ok": true,
-      "detail": "34,446 notices, 5,356 from the CFIA; control notices missing: none"
+      "detail": "34,449 notices, 5,356 from the CFIA; control notices missing: none"
     },
     {
       "check": "item log refuses an unsigned write",
