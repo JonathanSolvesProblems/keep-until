@@ -38,6 +38,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startShift() {
+        bindCamera()
+        vm.startShift()
+    }
+
+    private fun bindCamera() {
         val future = ProcessCameraProvider.getInstance(this)
         future.addListener({
             try {
@@ -49,11 +54,15 @@ class MainActivity : ComponentActivity() {
                 vm.cameraFailed()
             }
         }, ContextCompat.getMainExecutor(this))
-        vm.startShift()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The view model outlives a recreated activity (dark mode switching on a schedule, a font or
+        // language change, split screen), so the shift is still started but this new activity has
+        // nothing bound: bind it again, or the preview stays black and Read item finds no picture
+        // (found by a code review, 2026-11-28).
+        if (vm.state.value.started && ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) bindCamera()
         setContent {
             val state by vm.state.collectAsStateWithLifecycle()
             SortScreen(

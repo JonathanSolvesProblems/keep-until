@@ -69,9 +69,12 @@ class Chart(json: String) {
         return Limit(row.rule, value, "chart p.${row.page}")
     }
 
-    private fun verdictForDate(row: ChartRow, iso: String, kind: String, today: String, policy: Policy): Verdict {
+    private fun verdictForDate(row: ChartRow, iso: String, kind: String, today: String, policy: Policy, precision: String = "day"): Verdict {
         val chart = ChartRef(row.id, row.label, row.page)
-        val pastPrintedDate = today > iso
+        // A month-only stamp ("2026 NO") is parsed as the 1st, but it runs to the end of its month, so
+        // it is past only after that. Only the "already past" line uses this; the call stays on the 1st.
+        val printedEnd = if (precision == "month") LocalDate.parse(iso).plusMonths(1).minusDays(1).toString() else iso
+        val pastPrintedDate = today > printedEnd
 
         if (row.rule == "never_past_expiry") {
             return if (today <= iso) {
@@ -120,7 +123,7 @@ class Chart(json: String) {
             val reason = if (row.note != null) "no readable date; ${row.note}" else "no readable date, so the chart cannot be applied"
             return Verdict("SET_ASIDE", null, false, reason, chart)
         }
-        if (date is ParsedDate.Exact) return verdictForDate(row, date.iso, dateKind, today, policy)
+        if (date is ParsedDate.Exact) return verdictForDate(row, date.iso, dateKind, today, policy, date.precision)
 
         // Ambiguous: decide only if every reading of the stamp leads to the same call.
         date as ParsedDate.Ambiguous

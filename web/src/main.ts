@@ -850,7 +850,13 @@ async function watchLoop(run: number): Promise<void> {
         watch = afterRead(watch, step, true);
       }
     } else {
-      showWatching(watch.pending === "name" ? "Reading the name in the cloud." : "Date in view. Reading it in the cloud.");
+      // Say why this frame is going up: a fridge item goes for its date and name even when the
+      // laptop saw no date ("Date in view" on the feta was wrong, found by a cold read, 2026-11-28).
+      showWatching(
+        watch.pending === "name" ? "Reading the name in the cloud."
+          : tr.triage.date_in_view ? "Date in view. Reading it in the cloud."
+          : "May need the fridge. Reading it in the cloud.",
+      );
       watchCounts.cloudReads++;
       lastReadSig = sig;
       // After two looks that did not settle the item, the next one decides (it is set aside).

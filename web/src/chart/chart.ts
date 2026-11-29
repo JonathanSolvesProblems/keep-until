@@ -72,9 +72,12 @@ function limitFor(row: ChartRow, policy: Policy): { rule: "months" | "days"; val
   return { rule: row.rule, value, from: `chart p.${row.page}` };
 }
 
-function verdictForDate(row: ChartRow, iso: string, kind: DateKind, today: string, policy: Policy): Verdict {
+function verdictForDate(row: ChartRow, iso: string, kind: DateKind, today: string, policy: Policy, precision: "day" | "month" = "day"): Verdict {
   const chart = { id: row.id, label: row.label, page: row.page };
-  const pastPrintedDate = today > iso;
+  // A month-only stamp ("2026 NO") is parsed as the 1st, but it runs to the end of its month, so it
+  // is past only after that. Only the "already past" line uses this; the call itself stays on the 1st.
+  const printedEnd = precision === "month" ? addDays(addMonths(iso, 1), -1) : iso;
+  const pastPrintedDate = today > printedEnd;
 
   if (row.rule === "never_past_expiry") {
     return today <= iso
@@ -134,7 +137,7 @@ export function gate(input: GateInput): Verdict {
       reason: row.note ? `no readable date; ${row.note}` : "no readable date, so the chart cannot be applied",
     };
   }
-  if (d.kind === "exact") return verdictForDate(row, d.iso, input.dateKind, input.today, policy);
+  if (d.kind === "exact") return verdictForDate(row, d.iso, input.dateKind, input.today, policy, d.precision);
 
   // Ambiguous: decide only if every reading of the stamp leads to the same call.
   const verdicts = d.candidates.map((iso) => verdictForDate(row, iso, input.dateKind, input.today, policy));

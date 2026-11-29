@@ -54,7 +54,8 @@ export function readBy(reads: ReadResult[], route = ""): { lead: string; rest: s
   // front sent to the cloud with no date on it is not a second read of the date.
   const datedReads = reads.filter((r) => r.source === "in_cloud" && r.read.date_text).length;
   const dated = datedReads > 0;
-  const where = (dated ? datedReads : cloudReads) > 1 ? "read twice in the cloud" : "read in the cloud";
+  const times = dated ? datedReads : cloudReads;
+  const where = times > 2 ? `read ${times} times in the cloud` : times === 2 ? "read twice in the cloud" : "read in the cloud";
   if (device && cloud) return { lead: "Checked on this laptop", rest: `, ${dated ? "date " : ""}${where}`, icons: ["laptop", "cloud"], seconds };
   // The laptop's own check settled it ("turn it", "nothing in view"): say that nothing was sent.
   if (device && reads.every((r) => r.read.why.startsWith("triage:"))) return { lead: "Checked on this laptop", rest: ", nothing sent to the cloud", icons: ["laptop"], seconds };

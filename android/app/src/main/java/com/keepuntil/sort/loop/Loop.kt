@@ -73,9 +73,11 @@ fun itemFacts(reads: List<ReadResult>): ItemRead {
 fun printedName(brand: String, product: String): String {
     val b = brand.trim()
     val p = product.trim()
-    // Letters and digits only, so "Campbell's" and "CAMPBELL’S" count as the same brand.
-    val plain = { x: String -> java.text.Normalizer.normalize(x.lowercase(java.util.Locale.ROOT), java.text.Normalizer.Form.NFD).replace(Regex("[^a-z0-9]"), "") }
-    // A brand with no Latin letters or digits ("농심") plains to "", which every name contains.
+    // Letters and digits only, in any script, so "Campbell's" and "CAMPBELL’S" count as the same
+    // brand, and so do "Liberté" and "LIBERTE". Latin-only letters made "농심" plain to "" and printed
+    // "농심 농심 Shin Ramyun" (found by a code review, 2026-11-28).
+    val plain = { x: String -> java.text.Normalizer.normalize(x.lowercase(java.util.Locale.ROOT), java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").replace(Regex("[^\\p{L}\\p{N}]"), "") }
+    // A brand of punctuation alone plains to "", which every name contains.
     val name = if (b.isNotEmpty() && plain(b).isNotEmpty() && plain(p).contains(plain(b))) p else listOf(b, p).filter { it.isNotEmpty() }.joinToString(" ")
     if (b.isEmpty()) return name
     val words = name.split(Regex("\\s+")).toMutableList()

@@ -72,6 +72,14 @@ describe("gate: the Food Banks Canada chart", () => {
     expect(v.chart?.page).toBe(4);
   });
 
+  it("counts a month-only stamp as past only after its month ends (code review, 2026-11-28)", () => {
+    const during = gate({ categoryId: "canned_fruit_veg", date: parseDateText("2026 NO", TODAY), dateKind: "best_before", damage: "none", today: TODAY });
+    expect(during.decision).toBe("KEEP");
+    expect(during.pastPrintedDate).toBe(false);
+    const after = gate({ categoryId: "canned_fruit_veg", date: parseDateText("2026 OC", TODAY), dateKind: "best_before", damage: "none", today: TODAY });
+    expect(after.pastPrintedDate).toBe(true);
+  });
+
   it("discards canned vegetables once 12 months past best before have run out", () => {
     const v = gate({ categoryId: "canned_fruit_veg", date: parseDateText("2025 JA 14", TODAY), dateKind: "best_before", damage: "none", today: TODAY });
     expect(v.decision).toBe("DISCARD");

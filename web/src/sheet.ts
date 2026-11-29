@@ -103,10 +103,9 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
   // With Drive file access an account can open only the sheets it created, so a different account
   // gets its own sheet rather than one it cannot write to.
   const owner = store("sheetOwner");
-  if (owner && owner !== result.user.uid) forgetSheet();
+  const switching = Boolean(owner && owner !== result.user.uid);
   const email = result.user.email ?? result.user.providerData?.find((p) => p.providerId === "google.com")?.email ?? null;
-  if (email) store("sheetAccount", email);
-  if (!store("sheetId")) {
+  if (!store("sheetId") || switching) {
     const created = await (
       await sheets("", {
         method: "POST",
@@ -116,6 +115,9 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
         }),
       })
     ).json();
+    // The old sheet is forgotten only once the new one exists: forgotten first, a failed create
+    // left no sheet, and items logged meanwhile were never queued (found by a code review, 2026-11-28).
+    forgetSheet();
     store("sheetId", created.spreadsheetId);
     store("sheetOwner", result.user.uid);
     await sheets(`/${created.spreadsheetId}/values/${encodeURIComponent(`'${TAB}'!A1`)}?valueInputOption=RAW`, {
@@ -123,6 +125,7 @@ export async function connectSheet(foodBankName: string): Promise<{ url: string;
       body: JSON.stringify({ values: [HEADER] }),
     });
   }
+  if (email) store("sheetAccount", email);
   await formatSheet(store("sheetId")!);
   await flush();
   return { url: sheetUrl()!, uid: result.user.uid };
@@ -163,7 +166,17 @@ export async function appendRow(row: string[]): Promise<number> {
   return flush();
 }
 
-export async function flush(): Promise<number> {
+// One flush at a time. Two at once (an item logged while connecting) sent the same queued rows
+// twice, and clearing the whole queue after a send could drop a row added while it was in flight
+// (found by a code review, 2026-11-28).
+let flushing: Promise<number> = Promise.resolve(0);
+
+export function flush(): Promise<number> {
+  flushing = flushing.then(flushOnce, flushOnce);
+  return flushing;
+}
+
+async function flushOnce(): Promise<number> {
   const id = store("sheetId");
   const rows = queue();
   if (!rows.length || !id || !token || token.expires <= Date.now() || !navigator.onLine) return rows.length;
@@ -172,10 +185,12 @@ export async function flush(): Promise<number> {
       method: "POST",
       body: JSON.stringify({ values: rows }),
     });
-    setQueue([]);
-    return 0;
+    // Only the rows sent leave the queue; a row added meanwhile waits for the next flush.
+    const left = queue().slice(rows.length);
+    setQueue(left);
+    return left.length;
   } catch {
-    return rows.length;
+    return queue().length;
   }
 }
 

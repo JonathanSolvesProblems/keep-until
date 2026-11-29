@@ -135,9 +135,16 @@ fun readBy(step: Step, phoneHasModel: Boolean): String {
     // "Twice" counts the cloud reads that found a date: a front with no date on it is not a second read.
     val datedReads = reads.count { it.source == "in_cloud" && it.read.dateText.isNotEmpty() }
     val seconds = String.format(Locale.ROOT, "%.1f s", reads.sumOf { it.ms } / 1000.0)
-    val where = if ((if (datedReads > 0) datedReads else cloudReads) > 1) "read twice in the cloud" else "read in the cloud"
+    val times = if (datedReads > 0) datedReads else cloudReads
+    val where = when {
+        times > 2 -> "read $times times in the cloud"
+        times == 2 -> "read twice in the cloud"
+        else -> "read in the cloud"
+    }
+    // "date" only when a cloud read found one, as on the web: a fridge item read in the cloud had no date.
+    val date = if (datedReads > 0) "date " else ""
     return when {
-        device && cloudReads > 0 -> "Checked on this phone, date $where in $seconds"
+        device && cloudReads > 0 -> "Checked on this phone, $date$where in $seconds"
         device -> "Checked on this phone in $seconds, nothing sent to the cloud"
         !phoneHasModel -> "${where.replaceFirstChar { it.uppercase(Locale.ROOT) }} in $seconds, this phone has no on-device model"
         step.route.contains("on-device triage failed") -> "${where.replaceFirstChar { it.uppercase(Locale.ROOT) }} in $seconds, this phone could not check it"

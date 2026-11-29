@@ -159,12 +159,15 @@ def long_timeline_html():
         faces = [(a, b) for a, b, _, j in rows if j == i]
         a, b = faces[0][0], faces[-1][1]
         mark = HL["marks"][i]
-        word = {"yes": "right", "**no**": "missed", "not graded": "not graded"}[mark]
+        # The expected answer, so "right" says what was right: three items show no date on any face,
+        # and "turn it" is their right answer (a cold read asked, 2026-11-28).
+        expected = {"keep": "keep", "set_aside": "set aside", "turn_it": "turn it"}.get(HL["control"]["items"][i]["expected"], "")
+        word = {"yes": f"{expected} ✓", "**no**": f"{expected} ✗", "not graded": "not graded"}[mark]
         cls = {"yes": "", "**no**": " miss", "not graded": " ungraded"}[mark]
         items += f'<div class="item{cls}" style="left:{a * px}px;width:{(b - a) * px}px">{html.escape(name)}<small>{word}</small></div>'
     key = " ".join(f'<span class="key"><i style="background:{c}"></i>{k}</span>' for k, c in LOOK_COLOUR.items())
     return (f'<div class="tl long"><div class="scenes">{scenes}</div><div class="marks">{marks}</div><div class="items">{items}</div>'
-            f'<div class="axis"><span>0 s</span><span>{total:.0f} s</span></div><p class="keys">{key} <span class="keynote">Each dot is one Gemini Nano check on the laptop. The {HL["calls"]} blue dots went to the cloud.</span></p></div>')
+            f'<div class="axis"><span>0 s</span><span>{total:.0f} s</span></div><p class="keys">{key} <span class="keynote">Each dot is one Gemini Nano check on the laptop. The {HL["calls"]} blue dots went to the cloud. Under each item: the answer registered before the run.</span></p></div>')
 
 
 SLIDES = [
@@ -177,7 +180,9 @@ SLIDES = [
     },
     {
         "name": "problem",
-        "headline": "People bin good food because of the date on it",
+        # The quote is about households and the chart is Food Banks Canada's: the headline claims
+        # only what the two show (a cold read, 2026-11-28).
+        "headline": "A best-before date is not the end of the food",
         "badge": "Food Banks Canada: guest blog, May 2019; Guidelines for Food Shelf Life, July 2018",
         # The problem in a Food Banks Canada guest post, and Food Banks Canada's own answer: its chart's real
         # page 8 (scripts/gallery/fbc_chart.py), the row the app files soups and broth under.
@@ -362,8 +367,13 @@ SLIDES = [
     {
         "name": "sheet",
         "headline": "Every item lands in the food bank's own sheet",
-        "badge": "The coordinator's Google Sheet (Drive file access only), and a Cloud Function every morning",
-        "body": f'<div class="stack" style="width:100%"><img class="cap wide" src="{img("sheet-rows.png")}"><img class="cap wide" src="{img("recall-banner.png")}" style="margin-top:26px"><p class="under">Each item becomes a row as it is read. Every morning a Cloud Function checks what was kept against new Government of Canada food recalls.</p></div>',
+        "badge": "The coordinator's Google Sheet (Drive file access only); results/recall-control-2026-11-22.md",
+        # The recall result itself, not the banner from the start of a session ("checked against 0
+        # kept items" read as unfinished in a cold read, 2026-11-28).
+        "body": f'<div class="stack" style="width:100%"><img class="cap wide" src="{img("sheet-rows.png")}">'
+        f'<table class="small" style="margin-top:24px"><tr><th>Every morning a Cloud Function checks kept items against new Government of Canada recalls. 16 real notice and item pairs, answers registered first</th><th>Right</th></tr>'
+        f'<tr class="hi"><td>Gemini decides: pull it, check the lot code, or no match</td><td>{R["model"]}</td></tr>'
+        f'<tr><td>Brand plus a product word</td><td>{R["keyword"]}</td></tr><tr><td>Brand alone</td><td>{R["rule"]}</td></tr></table></div>',
         "caption": "Each item becomes a row in the food bank's own Google Sheet, and every morning kept items are checked against new food recalls.",
     },
 ]
@@ -406,6 +416,7 @@ th, td {{ text-align: left; padding: 30px 28px; border-bottom: 1px solid rgb(21 
 th {{ font-size: 24px; color: #3a3936; }}
 tr.hi td {{ background: #1d7a46; color: #fff; font-weight: 800; }}
 table.small {{ font-size: 26px; }} table.small td, table.small th {{ padding: 16px 20px; }}
+table.small td:last-child {{ white-space: nowrap; }}
 .big {{ position: absolute; right: 0; bottom: 0; margin: 0; font-size: 34px; font-weight: 800; background: #151515; color: #f2f2ef; padding: 12px 20px; border-radius: 8px; }}
 .phone {{ height: 720px; border-radius: 22px; border: 1px solid rgb(21 21 21 / .2); }}
 .note {{ font-size: 36px; line-height: 1.35; max-width: 26ch; }}

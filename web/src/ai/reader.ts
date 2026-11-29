@@ -205,10 +205,15 @@ async function readOnce(
     if (mode === InferenceMode.ONLY_ON_DEVICE && source !== "on_device") {
       throw new Error("on-device only, but the read came back from the cloud; result discarded");
     }
-    // A read cut off at the output cap is a failed read, as it is on Android (the SDK throws
-    // there), never half a JSON answer passed on as a read.
+    // A read cut off at the output cap is never half a JSON answer passed on as a read. It comes
+    // back as an invalid read that sets the item aside, not as an error: an error makes hands-free
+    // retry the same item, and a model stuck repeating digits hits the cap again every time
+    // (found by a code review, 2026-11-28). An on-device read cut off still goes to the cloud.
     if (String(result.response.candidates?.[0]?.finishReason ?? "") === "MAX_TOKENS") {
-      throw new Error("the read ran past its length cap and was cut off");
+      t.putAttribute("source", source);
+      t.putAttribute("next_action", "set_aside");
+      t.putMetric("ms", ms);
+      return { read: { ...toItemRead(""), why: "the read ran past its length cap and was cut off" }, source, ms, mode, valid: false };
     }
     const text = result.response.text();
     const read = toItemRead(text);

@@ -43,13 +43,13 @@ https://github.com/JonathanSolvesProblems/keep-until
 ```markdown
 **Try it, no install:** https://keep-until-hybrid.web.app. Press **Try a sample photo** four times (a carton that has to be turned, its top, a yogurt, a jar of peanut butter dated 2021), or **Watch a hands-free run**.
 
-## Inspiration
+## A carton at the sort table
 
 Monthly visits to Canada's food banks reached close to 2.2 million in March 2025, double 2019 (Food Banks Canada, HungerCount 2025).
 
 A volunteer at a food bank sort table picks up a donated carton of broth. The top says `2027 FE 14`. Is that a date? Is it past? Food Banks Canada publishes a chart of how long each kind of food stays good past its best-before date, but a volunteer with an item in each hand has no time to look a row up. A 2019 guest post on Food Banks Canada's blog, written about households, says what people tend to do with a date instead: "Many people incorrectly say food has 'expired' if it reaches its best before date, so they throw it out." A sort table makes that call on every donated item, and anything unclear goes to the sort lead, the person running the table.
 
-## What it does
+## Hands full, nothing to press
 
 The volunteer holds the item up to a laptop webcam and does not touch anything.
 
@@ -97,6 +97,7 @@ Every figure above is read from a file in the repository (`results/`, `shared/ga
 ## Limits
 
 - Nobody at a food bank has used it yet. Everything here was measured on my own kitchen and pantry and on public photos.
+- A frame sent to the cloud is the whole webcam picture, so it can show the volunteer too. The laptop sends fewer frames, not cropped ones: 9 of 122 in the live run.
 - Hands-free has run live once, with 6 items, on one laptop, plugged in. On battery my laptop throttles its GPU, a check takes 6 to 10 seconds, and hands-free switches itself off and says to plug it in. After an answer it waits for two empty checks, about 4 seconds, before it reads the next item. Gemini Nano's first start after Chrome opens has taken from 150 seconds to about 8 minutes, during which items are read in the cloud.
 - No Android phone has run Gemini Nano for this app. My Galaxy S24, the emulators and Firebase Test Lab's phones have no working on-device model, so Android has only run its cloud path, and says so on the screen.
 - A keep is decided on one read. On the 100 outside photos one keep was wrong: a stamp cut off after `25.05.2` read as 2028, with the model sure of it.

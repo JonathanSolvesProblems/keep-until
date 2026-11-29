@@ -92,6 +92,10 @@ describe("the read-by badge says only what happened", () => {
     expect(readBy([r("on_device", "triage: x"), r("in_cloud", "front"), r("in_cloud", "", "2027 FE 14")]).rest).toBe(", date read in the cloud");
     expect(readBy([r("on_device", "triage: x"), r("in_cloud", "", "2023 12 13"), r("in_cloud", "", "OC 2029FYPY 0319 12 13")]).rest).toBe(", date read twice in the cloud");
   });
+  it("counts three dated reads as three, not twice (code review, 2026-11-28)", () => {
+    const d = (t: string) => r("in_cloud", "", t);
+    expect(readBy([r("on_device", "triage: x"), d("2027 FE 14"), d("2027 FE 14"), d("2027 FE 14")]).rest).toBe(", date read 3 times in the cloud");
+  });
   it("never tells a hands-free volunteer to press a button", () => {
     const turn = { kind: "need_date_photo", reads: [], route: "" } as never;
     expect(viewOf(turn, true).reason).toBe("Show the side with the date stamp.");

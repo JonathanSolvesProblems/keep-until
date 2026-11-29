@@ -162,9 +162,11 @@ export function itemFacts(reads: ReadResult[]): ItemRead {
 export function printedName(brand: string, product: string): string {
   const b = brand.trim();
   const p = product.trim();
-  // Letters and digits only, so "Campbell's" and "CAMPBELL’S" count as the same brand.
-  const plain = (x: string) => x.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
-  // A brand with no Latin letters or digits ("농심") plains to "", which every name contains.
+  // Letters and digits only, in any script, so "Campbell's" and "CAMPBELL’S" count as the same
+  // brand, and so do "Liberté" and "LIBERTE". Latin-only letters made "농심" plain to "" and printed
+  // "농심 농심 Shin Ramyun" (found by a code review, 2026-11-28).
+  const plain = (x: string) => x.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
+  // A brand of punctuation alone plains to "", which every name contains.
   const name = b && plain(b) && plain(p).includes(plain(b)) ? p : [b, p].filter(Boolean).join(" ");
   if (!b) return name;
   const words = name.split(/\s+/);

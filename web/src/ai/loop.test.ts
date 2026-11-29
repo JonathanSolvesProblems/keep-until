@@ -28,7 +28,7 @@ function read(fields: Record<string, string>): string {
   });
 }
 
-type Reply = { text: string; source: "on_device" | "in_cloud" } | Error;
+type Reply = { text: string; source: "on_device" | "in_cloud"; finishReason?: string } | Error;
 
 function fakeModel(replies: Reply[]): GenerativeModel & { calls: number } {
   const queue = [...replies];
@@ -39,7 +39,7 @@ function fakeModel(replies: Reply[]): GenerativeModel & { calls: number } {
       const r = queue.shift();
       if (!r) throw new Error("no more fake replies");
       if (r instanceof Error) throw r;
-      return { response: { text: () => r.text, inferenceSource: r.source } };
+      return { response: { text: () => r.text, inferenceSource: r.source, candidates: [{ finishReason: r.finishReason ?? "STOP" }] } };
     },
   };
   return m as unknown as GenerativeModel & { calls: number };
@@ -75,6 +75,25 @@ describe("processItem: the hybrid hand-off", () => {
     const step = await processItem(m, "img", { today: TODAY });
     expect(step.kind).toBe("verdict");
     expect(step.route).toMatch(/^on-device failed \(The input is too large\.\) → in_cloud: model chose log$/);
+    expect(c!.calls).toBe(1);
+  });
+
+  it("sets aside a cloud read cut off at its length cap, with no retry (code review, 2026-11-28)", async () => {
+    const cut = { text: '{"product":"Chicken broth","date_text":"12/07/2222222', source: "in_cloud" as const, finishReason: "MAX_TOKENS" };
+    const { m, h, c } = models([cut], [{ text: read({}), source: "in_cloud" }]);
+    const step = await processItem(m, "img", { today: TODAY });
+    expect(step.kind).toBe("verdict");
+    if (step.kind === "verdict") expect(step.verdict.decision).toBe("SET_ASIDE");
+    expect(step.route).toMatch(/model chose set_aside/);
+    expect(h.calls + c!.calls).toBe(1);
+  });
+
+  it("hands an on-device read cut off at its length cap to the cloud", async () => {
+    const cut = { text: '{"product":"Chicken', source: "on_device" as const, finishReason: "MAX_TOKENS" };
+    const { m, c } = models([cut], [{ text: read({}), source: "in_cloud" }]);
+    const step = await processItem(m, "img", { today: TODAY });
+    expect(step.kind).toBe("verdict");
+    if (step.kind === "verdict") expect(step.verdict.decision).toBe("KEEP");
     expect(c!.calls).toBe(1);
   });
 
@@ -419,6 +438,11 @@ describe("printedName: the brand said once", () => {
   it("collapses a brand the read doubled itself (Galaxy S24, 2026-11-27)", () => {
     expect(printedName("Campbell's", "Campbell's Campbell's Chicken Broth")).toBe("Campbell's Chicken Broth");
     expect(printedName("Liberté", "Liberté Liberté Grec")).toBe("Liberté Grec");
+  });
+  it("says a brand in any script once (code review, 2026-11-28)", () => {
+    expect(printedName("농심", "농심 Shin Ramyun")).toBe("농심 Shin Ramyun");
+    expect(printedName("농심", "Shin Ramyun")).toBe("농심 Shin Ramyun");
+    expect(printedName("LIBERTE", "Liberté Grec")).toBe("Liberté Grec");
   });
   it("joins a brand the product does not carry, and keeps either one alone", () => {
     expect(printedName("Yum", "Natural Peanut Butter")).toBe("Yum Natural Peanut Butter");
