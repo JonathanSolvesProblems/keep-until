@@ -22,6 +22,12 @@ recorded run in any browser, with no on-device model, open `?replay=1`.
 photo**: it reads a real carton from my pantry the same way, front first, then the top, then a
 yogurt lid, then a jar of peanut butter dated 2021 that the chart says to discard.
 
+[![Watch the demo, 1:49](https://i.ytimg.com/vi/M_4EQgqf2nk/maxresdefault.jpg)](https://www.youtube.com/watch?v=M_4EQgqf2nk)
+
+**Watch:** [the demo (1:49)](https://www.youtube.com/watch?v=M_4EQgqf2nk), live with real items
+from my kitchen, and [a 52-second Short](https://www.youtube.com/shorts/Y19EuQrKtRc). The build,
+written up: [blog post](https://jonathanandrei.com/blog/keep-until-food-bank-best-before-gemini-nano-hybrid/).
+
 ## In pictures
 
 Every number in them is read from a file in `results/`.

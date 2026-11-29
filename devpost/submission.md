@@ -1,6 +1,6 @@
 # Submission, #BuildHybridAI 2026
 
-Final values only. One field per block. `[X]` marks a value still to come.
+Final values only. One field per block.
 
 ## Project name
 
@@ -35,7 +35,7 @@ https://github.com/JonathanSolvesProblems/keep-until
 ## Video
 
 ```
-[X]
+https://www.youtube.com/watch?v=M_4EQgqf2nk
 ```
 
 ## Built with
