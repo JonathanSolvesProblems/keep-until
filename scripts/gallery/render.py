@@ -178,9 +178,14 @@ SLIDES = [
     {
         "name": "problem",
         "headline": "People bin good food because of the date on it",
-        "badge": "Brita Ball, PhD, Food Banks Canada guest blog, May 2019",
-        "body": f'<blockquote>&ldquo;{html.escape(quote())}&rdquo;</blockquote><img class="art" src="{ART}/hands-can.webp">',
-        "caption": "From a guest post on Food Banks Canada's blog, about households. A sort table makes the same call on every donated item.",
+        "badge": "Food Banks Canada: guest blog, May 2019; Guidelines for Food Shelf Life, July 2018",
+        # The problem in a Food Banks Canada guest post, and Food Banks Canada's own answer: its chart's real
+        # page 8 (scripts/gallery/fbc_chart.py), the row the app files soups and broth under.
+        "body": f'<div class="qcol"><blockquote class="q2">&ldquo;{html.escape(quote())}&rdquo;</blockquote>'
+        '<p class="small-note">Brita Ball, PhD, on Food Banks Canada&rsquo;s blog, May 2019, writing about households.</p></div>'
+        f'<div class="stack" style="flex:1"><img class="cap" src="{img("fbc-chart-p8.png")}" style="width:100%">'
+        '<p class="small-note" style="max-width:none">Food Banks Canada&rsquo;s own chart, page 8: canned soups keep 2 years past best before. A sort table makes this call on every donated item.</p></div>',
+        "caption": "A Food Banks Canada guest blog: people throw food out at its best-before date. Its own chart, page 8: canned soups keep 2 years past it.",
     },
     {
         "name": "two-photos",
@@ -394,6 +399,8 @@ h1 {{ margin: 0; font-size: 62px; line-height: 1.02; font-weight: 800; letter-sp
 .pair {{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }} .pair .cap {{ width: 100%; }}
 blockquote {{ margin: 0; font-size: 48px; line-height: 1.2; max-width: 22ch; background: #f2f2ef; padding: 36px 40px; border-radius: 8px; }}
 .art {{ width: 440px; margin-left: auto; align-self: flex-end; }}
+.qcol {{ width: 430px; flex: none; display: flex; flex-direction: column; gap: 14px; }}
+blockquote.q2 {{ font-size: 35px; max-width: none; padding: 28px 30px; }}
 table {{ border-collapse: collapse; font-size: 36px; background: #f2f2ef; border-radius: 8px; overflow: hidden; width: 100%; }}
 th, td {{ text-align: left; padding: 30px 28px; border-bottom: 1px solid rgb(21 21 21 / .12); }}
 th {{ font-size: 24px; color: #3a3936; }}

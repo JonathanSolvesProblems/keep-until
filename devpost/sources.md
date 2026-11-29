@@ -7,7 +7,7 @@ published source, or the measurement in `results/` that produced it.
 
 | Used for | Source | Read |
 |---|---|---|
-| Keep-until limit per food category (every value in the app's chart table) | Food Banks Canada, "Guidelines for Food Shelf Life", updated July 2018. Copy hosted by Harvest Manitoba: https://www.harvestmanitoba.ca/wp-content/uploads/2021/01/FBC-Food-Shelf-Life-En.pdf | 2026-11-14 |
+| Keep-until limit per food category (every value in the app's chart table; page 8 is shown cropped in preview image 2 and the video, by `scripts/gallery/fbc_chart.py`) | Food Banks Canada, "Guidelines for Food Shelf Life", updated July 2018. Copy hosted by Harvest Manitoba: https://www.harvestmanitoba.ca/wp-content/uploads/2021/01/FBC-Food-Shelf-Life-En.pdf | 2026-11-14 |
 | Expiry-dated products (infant formula, meal replacements) never shared past the date | Same document, "Baby Food & Meal Replacements" page and the expiry-date note | 2026-11-14 |
 | "Many people incorrectly say food has 'expired' if it reaches its best before date, so they throw it out." | Brita Ball, PhD, "Best Before or Expired? Food Banks' Questions Answered", Food Banks Canada guest blog, May 21, 2019: https://foodbankscanada.ca/best-before-or-expired-food-banks-questions-answered/ | 2026-11-14 |
 | "Monthly visits to Canada's food banks have doubled since 2019, hitting close to 2.2 million visits in March 2025 alone" | Food Banks Canada, "2025 HungerCount Results" (press release): https://foodbankscanada.ca/press-releases/canadas-2025-hungercount-shows-the-cost-of-inaction/ | 2026-11-28 |

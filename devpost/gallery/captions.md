@@ -27,7 +27,7 @@ One cloud read took a 2027 stamp for May 2026 and said discard. Now nothing is b
 ## 05-problem.png
 
 ```
-From a guest post on Food Banks Canada's blog, about households. A sort table makes the same call on every donated item.
+A Food Banks Canada guest blog: people throw food out at its best-before date. Its own chart, page 8: canned soups keep 2 years past it.
 ```
 
 ## 06-two-photos.png

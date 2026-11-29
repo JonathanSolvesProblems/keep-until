@@ -9,7 +9,7 @@ Live, real items: Gemini Nano checked 122 frames and sent 9 to the cloud. The br
 ## 2-problem.png
 
 ```
-From a guest post on Food Banks Canada's blog, about households. A sort table makes the same call on every donated item.
+A Food Banks Canada guest blog: people throw food out at its best-before date. Its own chart, page 8: canned soups keep 2 years past it.
 ```
 
 ## 3-hands-free.png
